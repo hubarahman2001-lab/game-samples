@@ -165,7 +165,7 @@ const mkRig=async(name,P)=>{if(P&&P.vrm)return mkVrm(P);const gl=await get('../a
   const mixer=new THREE.AnimationMixer(root),act={};for(const c of gl.animations)act[c.name]=mixer.clipAction(c);
   return{grp,root,mixer,act,cur:null,key:'',name,gl}};
  V.setFighters=async(a,b,pa,pb)=>{for(const r of V.rigs){scene.remove(r.grp)}V.rigs=[await mkRig(a,pa),await mkRig(b,pb)]};
- function play(r,st,at){const key=st+(at?at.type:'');if(r.key===key)return;r.key=key;const nm=(r.vrm&&st==='idle'&&r.act.Idle_Combat)?'Idle_Combat':CLIP[st]||'Idle',nx=r.act[nm]||r.act.Idle;if(!nx)return;nx.reset();nx.enabled=true;
+ function play(r,st,at){const key=st+(at?at.type:'');if(r.key===key)return;r.key=key;const nm=CLIP[st]||'Idle',nx=r.act[nm]||r.act.Idle;if(!nx)return;nx.reset();nx.enabled=true;
   if(ONCE.has(st)){nx.setLoop(THREE.LoopOnce,1);nx.clampWhenFinished=true;const T=TOTAL[st];nx.timeScale=T?nx.getClip().duration/T:1}else{nx.setLoop(THREE.LoopRepeat,Infinity);nx.timeScale=1}
   nx.play();if(r.cur&&r.cur!==nx)r.cur.crossFadeTo(nx,.08,false);r.cur=nx}
  const ballG=new THREE.SphereGeometry(.16,16,12),ballM=new THREE.MeshBasicMaterial({color:0xfff0b0});

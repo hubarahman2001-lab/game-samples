@@ -46,3 +46,4 @@ Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed bloc
 - 12 Dec 2026: Ember Fist arenas: painted floor tiles with grass and flowers, stone lanterns, low mist, fireflies, painted mountain backdrop; removed the floating cones, spikes and diamonds (she did not like them). Used the sky-background notes from MengTo/Skills 3d.
 - 12 Dec 2026: floating islands are back as soft lumpy rock with grass, round trees and waterfalls (no cones); camera closer. A fight-stance pose edit was tried and removed (it bent the fighters backwards).
 - 12 Dec 2026: anime fighters now use the pack Idle_Combat crouch as their standing pose (retargeted from Skeleton_Warrior.glb); sky colours deeper.
+- 12 Dec 2026: removed the crouch idle (it looked wrong); fighters use the normal Idle again. Better animation source found: Quaternius Universal Animation Library 2 (CC0), but quaternius.com, opengameart.org and quaternius.itch.io are blocked here.
