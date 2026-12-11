@@ -6,3 +6,4 @@
 - 11 Dec 2026 (night): motion rework of all six games with a shared `shared/juice.js` (screen shake, hit-stop, glow particles, rings, floating text, springs). Test: play each game; hits, merges, captures and shard pickups now punch. Headless-tested, no page errors. Not tested: real phone feel, sound, and whether shake feels comfortable on a phone.
 - 11 Dec 2026 (late): added a glow (bloom) pass to all six games and made the Ember Fist fighters about 40% bigger. Headless-tested only.
 - 11 Dec 2026 (night): Paper Tower rebuilt in real 3D with three.js (lit glossy blocks, soft shadows, bloom, sky that shifts with height). Headless-tested (software 3D, slow); real phone speed not tested.
+- 11 Dec 2026 (night): Orbit Catch rebuilt in 3D (textured planets with atmosphere, glowing ball and trail, shockwaves, star layers). Headless-tested only.
