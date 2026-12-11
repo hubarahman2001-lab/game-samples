@@ -17,7 +17,7 @@ const G=1500,ATK={punch:{w:.07,a:.09,r:.13,dmg:7,reach:46,hs:.3,kb:130},kick:{w:
 let st='title',fi=0,pw=0,ew=0,round=1,timer=60,phase='intro',pt=0,stop=0,ts=1,shake=0,banner='',bt=0,time=0,fx=[],pr=[],P,E,ai,keys={},combo={n:0,t:0,who:null},L=420,s=1,gy=600;
 const mk=(look,xx,face)=>({look,x:xx,y:0,vy:0,vx:0,face,hp:100,meter:0,st:'idle',t:0,at:null,hs:0,kb:0,seed:Math.random()*6,wp:0,ext:0,done:0,ko:0});
 function layout(){const w=innerWidth,h=innerHeight,pad=document.body.classList.contains('touch')?196:40;gy=h-pad-18;s=Math.min(w/250,gy/300);L=w/s}
-let rigKey='';function setup(){layout();view.setStage(FOES[fi].st);{const k=FOES[fi].name;if(rigKey!==k){rigKey=k;view.setFighters('Knight',MODEL[fi])}}P=mk(REN,L*.3,1);E=mk(FOES[fi].look,L*.7,-1);ai={think:.5,cd:1,intent:'wait',fire:0};pr=[];fx=[];phase='intro';pt=0;timer=60;banner='ROUND '+round;bt=0;tone(220,.3,'sawtooth',.05)}
+let rigKey='';function setup(){layout();view.setStage(FOES[fi].st);{const k=FOES[fi].name;if(rigKey!==k){rigKey=k;view.setFighters('Knight',MODEL[fi])}}P=mk(REN,L*.3,1);E=mk(FOES[fi].look,L*.7,-1);ai={think:.5,cd:1,intent:'wait',fire:0};pr=[];fx=[];phase=round===1?'story':'intro';pt=0;timer=60;banner=round===1?'':'ROUND '+round;bt=0;tone(220,.3,'sawtooth',.05)}
 function spark(px,py,col,n=8,sp=160){J.burst(SX(px),SY(py),{n,col,speed:sp*s*1.1,life:.45,size:4*s,g:260*s})}
 function start(){document.body.classList.remove('titling');fi=0;pw=ew=0;round=1;setup();st='play';$('#title').classList.add('hide');$('#over').classList.add('hide')}
 function attack(f,type){if(f.at||f.hs>0||f.st==='ko')return;if(type==='special'){if(f.meter<50||f.y>0)return;f.meter-=50}f.at={type,t:0,hit:0,sp:0};f.st=type;f.vx=0;if(type==='punch')view.fx('slash',f.x,f.y+30,f.face,L);else if(type==='kick')view.fx('spin',f.x,f.y+20,f.face,L);if(type!=='special')noise(.08,.07,3000)}
@@ -63,8 +63,21 @@ function aiInput(dt){const i={dir:0},d=Math.abs(P.x-E.x),dir=P.x>E.x?1:-1;ai.thi
 function pInput(){const k=keys;return{dir:(k.right?1:0)-(k.left?1:0),jump:k.up,punch:k.punch&&(k.punch=0,1),kick:k.kick&&(k.kick=0,1),special:k.special&&(k.special=0,1),block:k.block}}
 function endRound(win){if(win==='p')pw++;else if(win==='e')ew++;setTimeout(()=>{},0);phase='end';pt=0;bt=0;banner=win==='p'?'YOU WIN':win==='e'?'YOU LOSE':'DRAW';if(win==='p')P.st='win'}
 function nextRound(){if(pw>=2){if(fi>=2){fin(true);return}fi++;pw=ew=0;round=1;setup();return}if(ew>=2){fin(false);return}round++;setup()}
-function fin(win){st='over';$('#fs').textContent=win?'Champion':'Defeated';$('#fb').textContent=win?'All three fighters beaten.':'Lost to '+FOES[fi].name+'. Try again.';$('#retry').textContent=win?'Fight again':'Rematch';$('#over').classList.remove('hide');window.__win=win}
+function fin(win){st='over';$('#fs').textContent=win?'Champion':'Defeated';$('#fb').textContent=win?ENDING:'Lost to '+FOES[fi].name+'. Try again.';$('#retry').textContent=win?'Fight again':'Rematch';$('#over').classList.remove('hide');window.__win=win}
 function retry(){if(window.__win){start()}else{pw=ew=0;round=1;setup();st='play';$('#over').classList.add('hide')}}
+const STORY=[
+ {tag:'THE FIRST HEARTH',l:[['KOGA','The Ember Flame of your dojo went out the night the rains came, Ren.'],['REN','Then I will light it again. Your hearth holds the first spark.'],['KOGA','Then take it from me. Gently, if you can.']]},
+ {tag:'THE SECOND HEARTH',l:[['MIYU','Koga yielded his spark. He never yields anything.'],['REN','He said you would test my heart, not my fists.'],['MIYU','Both, little ember. Show me you can stay lit.']]},
+ {tag:'THE THIRD HEARTH',l:[['RAIJIN','Two sparks in your hands. The thunder wants the last one.'],['REN','I did not come this far to go dark now.'],['RAIJIN','Then burn loud enough for the whole mountain to hear!']]}];
+const ENDING='Three sparks glow in Ren\'s palm. Back at the dojo the old lantern wakes, and the Ember Flame burns again.';
+function story(w,h){const S=STORY[fi],k=Math.min(1,pt/.5),n=Math.min(S.l.length-1,pt/2.6|0),[who,tx]=S.l[n];x.save();x.globalAlpha=k;x.fillStyle='#0d0509cc';x.fillRect(0,0,w,h);
+ x.textAlign='center';x.font='15px Bg';x.fillStyle='#ffcf5a';x.fillText(S.tag,w/2,h*.2);x.strokeStyle='#ffcf5a';x.lineWidth=2;x.beginPath();x.moveTo(w/2-60,h*.2+12);x.lineTo(w/2+60,h*.2+12);x.stroke();
+ const bw=Math.min(w-32,430),bh=130,bx=(w-bw)/2,by=h*.5-bh/2,left=who==='REN';x.fillStyle='#1b0c14';x.beginPath();x.roundRect(bx,by,bw,bh,12);x.fill();x.strokeStyle=left?'#ff9a4d':'#b46bff';x.lineWidth=3;x.stroke();
+ x.fillStyle=left?'#ff9a4d':'#b46bff';x.beginPath();x.roundRect(bx+14,by-16,Math.max(70,who.length*14+24),30,8);x.fill();x.fillStyle='#14060c';x.font='18px Bungee,sans-serif';x.textAlign='left';x.fillText(who,bx+26,by+6);
+ x.fillStyle='#fff1dc';x.font='17px Bg';const ws=tx.split(' ');let ln='',yy=by+52;for(const wd of ws){if(x.measureText(ln+wd).width>bw-40){x.fillText(ln,bx+20,yy);ln='';yy+=24}ln+=wd+' '}x.fillText(ln,bx+20,yy);
+ x.textAlign='center';x.globalAlpha=k*(.5+.4*Math.sin(time*5));x.font='13px Bg';x.fillStyle='#ffffffb0';x.fillText('Tap to fight',w/2,by+bh+34);x.restore()}
+function skipStory(){if(phase==='story'&&pt>.5){phase='intro';pt=0;banner='ROUND '+round;bt=0}}
+addEventListener('pointerdown',skipStory);addEventListener('keydown',skipStory);
 let cin=null;
 function cutin(w,h,dt){if(!cin)return;cin.t+=dt;const k=cin.t/.7;if(k>=1){cin=null;return}const a=k<.15?k/.15:k>.7?(1-k)/.3:1,d=cin.own;
  x.save();x.globalAlpha=a*.55;x.fillStyle='#14040c';x.fillRect(0,0,w,h);x.globalAlpha=a;
@@ -102,7 +115,7 @@ loop(rdt=>{const w=innerWidth,h=innerHeight;if(x.canvas.width!==Math.floor(w*Mat
  if(!P)setup();
  let dt=J.step(rdt)*ts;
  if(st==='play'){
-  pt+=dt;if(phase==='intro'){bt+=dt;banner=pt<1.1?'ROUND '+round:'FIGHT!';if(pt>1.9){phase='fight';bt=0;banner=''}}
+  pt+=dt;if(phase==='intro'){bt+=dt;banner=pt<1.1?'ROUND '+round:'FIGHT!';if(pt>1.9){phase='fight';bt=0;banner=''}}if(phase==='story'&&pt>8.5)skipStory();
   if(phase==='fight'||phase==='ko'||phase==='end'){const live=phase==='fight';
    upd(P,E,live?pInput():{dir:0},dt);upd(E,P,live?aiInput(dt):{dir:0},dt);sep(P,E);
    if(live){timer-=dt;if(timer<=0){timer=0;endRound(P.hp>E.hp?'p':E.hp>P.hp?'e':'d')}}
@@ -115,7 +128,7 @@ loop(rdt=>{const w=innerWidth,h=innerHeight;if(x.canvas.width!==Math.floor(w*Mat
  const off=J.off();if(P)view.frame(rdt,dt,P,E,pr,L,off,J.zoom,time);
  J.draw(x);
  if(P){if(P.hp<30&&P.hp>0&&st==='play'){lowT+=rdt;const vg=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.max(w,h)*.75);vg.addColorStop(0,'rgba(255,0,0,0)');vg.addColorStop(1,'rgba(255,30,20,'+(.22+.14*Math.sin(lowT*6))+')');x.fillStyle=vg;x.fillRect(0,0,w,h)}
-  x.save();if(st!=='title')hud(w);cutin(w,h,rdt);
+  x.save();if(st!=='title')hud(w);cutin(w,h,rdt);if(phase==='story'&&st==='play')story(w,h);
   cp=Math.min(1,cp+rdt*5);if(combo.n>1&&combo.t>0){const cs=1+.5*(1-ease.out(cp));x.save();x.translate(w/2,gy-170*s);x.rotate(-.05);x.scale(cs,cs);x.font='26px Bg';x.textAlign='center';x.fillStyle='#ffcf5a';x.shadowColor='#000';x.shadowBlur=6;x.fillText(combo.n+' HIT',0,0);x.restore()}
   if(banner!==lastB){lastB=banner;if(banner){J.add(banner==='FIGHT!'||banner==='K.O.'?.6:.25);if(banner==='FIGHT!')J.ring(w/2,gy*.45,{col:'#ffd9a0',r1:w*.6,life:.5,w:8})}}
   if(banner&&st==='play'){const k=Math.min(1,bt*5),sz=(banner.length>7?44:64)*(1+(1-ease.out(k))*.9);x.globalAlpha=k;x.font=sz+'px Bg';x.textAlign='center';x.lineWidth=7;x.strokeStyle='#a62a14';x.strokeText(banner,w/2,gy*.45);x.fillStyle='#ffd9a0';x.fillText(banner,w/2,gy*.45);x.globalAlpha=1}}
