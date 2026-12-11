@@ -17,7 +17,8 @@ Best scores are saved in the browser on your own device only. Nothing is sent an
 
 ## Design resources used (11 Dec 2026)
 - Fonts, all SIL Open Font License (licence files in `fonts/`): Fraunces, Instrument Serif, Nunito, Bungee, Cinzel.
-- No other libraries or assets. All drawing, physics and sound (small WebAudio blips) are written in this repo.
+- Game-feel rules, opened and followed for the 11 Dec 2026 motion rework: gamedev-skills `game-feel` (Apache-2.0: trauma shake, hit-stop, tiered feedback) and `emilkowalski/skills` STANDARDS.md (MIT: ease-out entrances, no scale(0), springs). Both are advice only; the code in `shared/juice.js` is written here.
+- No libraries or art files. All drawing, physics and sound (small WebAudio blips) are written in this repo.
 
 ## Copyright
 © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.

@@ -3,3 +3,4 @@
 - How to test: run `python3 -m http.server` in this folder and open `http://localhost:8000/` on a laptop or phone.
 - Tested only in headless Chromium at phone size (screenshots, simulated taps). Real touch feel and sound not yet checked on a phone.
 - 11 Dec 2026 (evening): added Ember Fist (fighting) and Hollow Lantern (adventure). Test: open each with `?touch=1` to see the phone buttons on a laptop. Bot-tested in headless Chromium (full fight ladder; shards, key, door, gate, boss, win screen). Not tested on a real phone: touch feel, sound, difficulty balance.
+- 11 Dec 2026 (night): motion rework of all six games with a shared `shared/juice.js` (screen shake, hit-stop, glow particles, rings, floating text, springs). Test: play each game; hits, merges, captures and shard pickups now punch. Headless-tested, no page errors. Not tested: real phone feel, sound, and whether shake feels comfortable on a phone.
