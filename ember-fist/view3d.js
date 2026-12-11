@@ -52,6 +52,12 @@ const N=140,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()
    ig.position.set(a*7,2+((k*53)%9)*.9-3,-16-((k*29)%8)*2.2);ig.userData.ph=k;g.add(ig);(V.isl=V.isl||[]).push(ig)}
   const cm=new THREE.SpriteMaterial({map:cloudTex(),color:S.cloud,transparent:true,opacity:.55,depthWrite:false});
   for(let k=0;k<14;k++){const sp=new THREE.Sprite(cm);const w=8+((k*17)%7)*2;sp.scale.set(w,w*.45,1);sp.position.set(-30+k*4.6,3.5+((k*13)%6)*1.1,-26-((k*7)%5)*3);g.add(sp)}
+  { // big sun glow + blossom tree
+   const sm=new THREE.SpriteMaterial({map:cloudTex(),color:S.glow,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending});const sun=new THREE.Sprite(sm);sun.scale.set(34,34,1);sun.position.set(5,8,-38);g.add(sun);
+   if(!S.ruins){const OL=new THREE.MeshBasicMaterial({color:0x3a1a3a,side:THREE.BackSide}),lf=TM(S.leaf,S.leaf);for(const [tx,tz] of[[-5,-15],[6,-19]]){
+    const tr=new THREE.Mesh(new THREE.CylinderGeometry(.28,.5,5,8),TM(0x5a3a3a));tr.position.set(tx,2.5,tz);tr.rotation.z=.08;g.add(tr);
+    for(const [dx,dy,dz,r] of[[0,6,0,2.3],[-2,5.2,.4,1.7],[2.1,5.6,-.3,1.8],[.4,7.6,.2,1.6],[-1.2,7,-.5,1.5]]){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),lf);b.position.set(tx+dx,dy,tz+dz);g.add(b);const o=new THREE.Mesh(new THREE.IcosahedronGeometry(r*1.07,1),OL);o.position.copy(b.position);g.add(o)}}}
+  }
   // drifting petals
   const PN=110,pa=new Float32Array(PN*3);for(let k=0;k<PN;k++){pa[k*3]=(Math.random()-.5)*16;pa[k*3+1]=Math.random()*6;pa[k*3+2]=-3+Math.random()*7}
   const pg2=new THREE.BufferGeometry();pg2.setAttribute('position',new THREE.BufferAttribute(pa,3));const petals=new THREE.Points(pg2,new THREE.PointsMaterial({color:S.petal,size:.09,transparent:true,opacity:.9,depthWrite:false}));petals.frustumCulled=false;g.add(petals);V.petals=petals;
