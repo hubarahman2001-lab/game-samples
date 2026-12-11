@@ -44,3 +44,4 @@ Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed bloc
 - 11 Dec 2026: Ember Fist camera is closer and follows the fight; sword slash is a glowing ribbon arc; special hits flash a manga-style ink frame. Test: fight, press Fire with a full meter.
 - 12 Dec 2026: Ember Fist arenas got a big sun glow, and the first two arenas got blossom trees framing the fight.
 - 12 Dec 2026: Ember Fist arenas: painted floor tiles with grass and flowers, stone lanterns, low mist, fireflies, painted mountain backdrop; removed the floating cones, spikes and diamonds (she did not like them). Used the sky-background notes from MengTo/Skills 3d.
+- 12 Dec 2026: floating islands are back as soft lumpy rock with grass, round trees and waterfalls (no cones); camera closer. A fight-stance pose edit was tried and removed (it bent the fighters backwards).

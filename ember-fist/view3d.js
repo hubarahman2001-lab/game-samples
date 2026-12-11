@@ -71,6 +71,22 @@ const N=140,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()
    ridge(430,170,mixc(S.rock,S.fog,.72),1,.85);ridge(500,150,mixc(S.rock,S.fog,.5),2.4,.9);ridge(570,120,mixc(S.rock,S.fog,.3),4.1,.95);
    for(let i=0;i<12;i++){const cx=rg(i)*W,cy=90+rg(i+7)*230,r=50+rg(i+3)*80,gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,mixc(S.cloud,0xffffff,.4).replace('rgb','rgba').replace(')',',.5)'));gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.save();x.translate(cx,cy);x.scale(2.4,.7);x.translate(-cx,-cy);x.beginPath();x.arc(cx,cy,r,0,6.3);x.fill();x.restore()}
    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;for(const [z,sc,y,o] of[[-60,1,12,.9],[-46,.75,9,.0]]){if(!o)continue;const p=new THREE.Mesh(new THREE.PlaneGeometry(190*sc,190*sc*H/W),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false,opacity:o}));p.position.set(0,y,z);g.add(p)}}
+  { // floating islands: lumpy painted rock, grass top, round trees, waterfalls
+   V.isl=[];const R=n=>{n=Math.sin(n*91.7)*43758.5;return n-Math.floor(n)},OLm=new THREE.MeshBasicMaterial({color:0x35204a,side:THREE.BackSide}),colR=new THREE.Color(S.rock),colG=new THREE.Color(S.grass),colD=colR.clone().multiplyScalar(.42);
+   const wfT=(()=>{const c=document.createElement('canvas');c.width=32;c.height=128;const q=c.getContext('2d');q.fillStyle='rgba(190,240,255,.6)';q.fillRect(0,0,32,128);for(let i=0;i<9;i++){q.fillStyle=`rgba(255,255,255,${.35+R(i)*.5})`;q.fillRect(R(i+3)*28,0,2+R(i+5)*4,128)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t})();V.wfT=wfT;
+   for(let k=0;k<8;k++){const s=1.3+((k*37)%10)/6,ig=new THREE.Group(),geo=new THREE.IcosahedronGeometry(1,3),p=geo.attributes.position,cols=[];
+    for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=Math.sin(x*3.1+k)*Math.cos(z*2.7+k*2)*.5+Math.sin(y*4.3+x*2)*.25;
+     if(y>0)y*=.16;else{const sh=1-.62*Math.pow(-y,.9);x*=sh;z*=sh;y*=1.35+.5*Math.abs(n)}
+     const a2=1+n*.18*(y<0?1.4:.4);x*=a2;z*=a2;if(y<0)y+=n*.12;p.setXYZ(i,x,y,z);
+     const c=y>-.03?colG.clone().multiplyScalar(.92+R(i)*.16):colR.clone().lerp(colD,Math.min(1,-y/1.3)).multiplyScalar(.9+R(i+3)*.2);cols.push(c.r,c.g,c.b)}
+    geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.computeVertexNormals();
+    ig.add(new THREE.Mesh(geo,new THREE.MeshToonMaterial({vertexColors:true,gradientMap:GR})));const ol=new THREE.Mesh(geo,OLm);ol.scale.setScalar(1.035);ig.add(ol);
+    const lf=TM(S.leaf,S.leaf),tn=TM(0x5a3a3a);for(let t=0;t<1+k%3;t++){const tx=R(k*7+t)*1.1-.55,tz=R(k*5+t)*1.1-.55,tr=new THREE.Mesh(new THREE.CylinderGeometry(.04,.06,.5,6),tn);tr.position.set(tx,.3,tz);ig.add(tr);
+     const cn=new THREE.Mesh(new THREE.IcosahedronGeometry(.36,1),lf);cn.position.set(tx,.78,tz);ig.add(cn);const co=new THREE.Mesh(new THREE.IcosahedronGeometry(.39,1),OLm);co.position.copy(cn.position);ig.add(co)}
+    if(k%3===0){const w=new THREE.Mesh(new THREE.PlaneGeometry(.3,2.6),new THREE.MeshBasicMaterial({map:wfT,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide}));w.position.set(.82,-1.3,.2);w.rotation.y=-.4;ig.add(w);
+     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex(),color:0xffffff,transparent:true,opacity:.5,depthWrite:false}));sp.scale.set(1.4,1,1);sp.position.set(.86,-2.6,.3);ig.add(sp)}
+    ig.scale.setScalar(s*1.15);ig.position.set((-1.9+k*.5)*7,2+((k*53)%9)*.9-3,-12-((k*29)%8)*2.2);ig.userData.ph=k;g.add(ig);V.isl.push(ig)}
+  }
   const cm=new THREE.SpriteMaterial({map:cloudTex(),color:S.cloud,transparent:true,opacity:.55,depthWrite:false});
   for(let k=0;k<14;k++){const sp=new THREE.Sprite(cm);const w=8+((k*17)%7)*2;sp.scale.set(w,w*.45,1);sp.position.set(-30+k*4.6,3.5+((k*13)%6)*1.1,-26-((k*7)%5)*3);g.add(sp)}
   { // big sun glow + blossom tree
@@ -159,12 +175,13 @@ const mkRig=async(name,P)=>{if(P&&P.vrm)return mkVrm(P);const gl=await get('../a
   while(V.ball.length<pr.length){const m=new THREE.Mesh(ballG,ballM);const l=new THREE.PointLight(0xffa040,6,4);m.add(l);scene.add(m);V.ball.push(m)}
   V.ball.forEach((m,i)=>{const p=pr[i];m.visible=!!p;if(p)m.position.set((p.x-L/2)/UNIT,p.h/UNIT,.05)});
   if(V.petals){const pa=V.petals.geometry.attributes.position;for(let k=0;k<pa.count;k++){pa.array[k*3]+=Math.sin(t*.8+k)*rdt*.25+rdt*.22;pa.array[k*3+1]-=rdt*(.35+(k%5)*.06);if(pa.array[k*3+1]<0){pa.array[k*3+1]=6;pa.array[k*3]=(Math.random()-.5)*16}if(pa.array[k*3]>8)pa.array[k*3]=-8}pa.needsUpdate=true}
+  if(V.wfT)V.wfT.offset.y-=rdt*.7;
   if(V.isl)for(const ig of V.isl)ig.position.y+=Math.sin(t*.6+ig.userData.ph)*rdt*.25;
   if(V.runes)V.runes.forEach((r,k)=>r.material.opacity=.45+.4*Math.sin(t*2+k*1.7));
   {const a=dust.geometry.attributes.position;for(let i=0;i<N;i++){a.array[i*3+1]+=rdt*.3;a.array[i*3]+=Math.sin(t*.5+i)*rdt*.05;if(a.array[i*3+1]>3.6)a.array[i*3+1]=0}a.needsUpdate=true}
   if(V.ff){const a=V.ff.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i]+=Math.sin(t*.7+i)*rdt*.25;a[i+1]+=Math.cos(t*.9+i*1.3)*rdt*.2}V.ff.geometry.attributes.position.needsUpdate=true}
   V.flick.forEach((l,i)=>{l.intensity=1.8+Math.sin(t*9+i*2)*.4+Math.sin(t*23+i)*.2});
-  const asp=innerWidth/innerHeight,fov=cam.fov*Math.PI/180,wUnits=Math.max(Math.abs(P.x-E.x)/UNIT*1.5+.7,2.3),d0=Math.max(wUnits/(2*Math.tan(fov/2)*asp),2.7/(2*Math.tan(fov/2)))/(1+zoom*1.5),k=Math.min(1,dt*5);V.cd=V.cd?V.cd+(d0-V.cd)*k:d0;const dist=V.cd;
+  const asp=innerWidth/innerHeight,fov=cam.fov*Math.PI/180,wUnits=Math.max(Math.abs(P.x-E.x)/UNIT*1.5+.6,2.0),d0=Math.max(wUnits/(2*Math.tan(fov/2)*asp),2.35/(2*Math.tan(fov/2)))/(1+zoom*1.5),k=Math.min(1,dt*5);V.cd=V.cd?V.cd+(d0-V.cd)*k:d0;const dist=V.cd;
   const lim=L/UNIT*.3,m0=Math.max(-lim,Math.min(lim,((P.x+E.x)/2-L/2)/UNIT));V.cm=V.cm===undefined?m0:V.cm+(m0-V.cm)*k;const mid=V.cm;cam.position.set(mid+off[0]*.004,1.25+off[1]*.004+(asp<1?.3:0),dist);cam.lookAt(mid,1.0-(asp<1?.05:0),0);cam.rotation.z+=off[2];
   for(let i=fxl.length-1;i>=0;i--){const f=fxl[i];f.t+=rdt;if(f.t<0)continue;f.m.visible=true;const k=Math.min(1,f.t/f.dur);f.fn(k,f.m);if(k>=1){scene.remove(f.m);fxl.splice(i,1)}}
   G.render()};
