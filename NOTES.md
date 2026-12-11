@@ -16,3 +16,6 @@ Lantern Memory: glowing paper lanterns over a night lake. Jelly Drop: glossy jel
 
 ## 11 Dec 2026 — Pomo (living character)
 Our own original layered character: springs move the ears, tail and scarf; eyes follow your finger; tap, drag, Hello, Dance, Sleep. Idea from the LangCore Live2D reel (AGPL, non-commercial art), but no code or art copied. Reduced-motion setting calms it (from jakubkrehel/skills, MIT). Test: open living-character/, move the finger, tap the head.
+
+## 11 Dec 2026 — refinement pass using the visual scorecard (threejs-game-skills)
+Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed blocks. Orbit Catch: planets with cloud layers, rings, moons, asteroid belt, shooting stars. Jelly Drop: jelly cores and floating candy backdrop. Hollow Lantern: lighter darkness so the world shows. Still weak (honest): Ember Fist hit effects and HUD, Lantern Memory HUD, no real-phone speed test.

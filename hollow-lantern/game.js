@@ -86,7 +86,7 @@ function render(w,h){const d=Math.min(devicePixelRatio||1,2),asp=w/h,W=Math.max(
  x.setTransform(d*ma,d*mb,d*mc,d*md,d*(P0[0]-ma*pl.x-mc*pl.y),d*(P0[1]-mb*pl.x-md*pl.y));
  J.draw(x);
  x.setTransform(d,0,0,d,0,0);
- const lit=win?3:shards.filter(v=>v).length,A=win?0:.62-lit*.15,px=P0[0],py=P0[1],r0=(150+lit*50)*ma,gr=x.createRadialGradient(px,py,r0*.35,px,py,r0*2.1);gr.addColorStop(0,'rgba(6,8,28,0)');gr.addColorStop(1,'rgba(6,8,28,'+A+')');x.fillStyle=gr;x.fillRect(0,0,w,h);
+ const lit=win?3:shards.filter(v=>v).length,A=win?0:.4-lit*.1,px=P0[0],py=P0[1],r0=(150+lit*50)*ma,gr=x.createRadialGradient(px,py,r0*.35,px,py,r0*2.1);gr.addColorStop(0,'rgba(6,8,28,0)');gr.addColorStop(1,'rgba(6,8,28,'+A+')');x.fillStyle=gr;x.fillRect(0,0,w,h);
 
  x.save();x.globalCompositeOperation='lighter';const lg=x.createRadialGradient(px,py,0,px,py,110*z);lg.addColorStop(0,'rgba(255,190,110,.17)');lg.addColorStop(1,'rgba(255,190,110,0)');x.fillStyle=lg;x.fillRect(0,0,w,h);x.restore();
  const vg=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.4,w/2,h/2,Math.max(w,h)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=vg;x.fillRect(0,0,w,h);

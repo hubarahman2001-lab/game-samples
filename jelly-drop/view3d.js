@@ -15,7 +15,7 @@ export function create(canvas,COL){
  // glass box (rebuilt on resize)
  const boxG=new THREE.Group();scene.add(boxG);
  const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.1,roughness:.05,metalness:0,clearcoat:1,envMapIntensity:1.6,depthWrite:false});
- const back=new THREE.MeshStandardMaterial({color:0xb9a6ff,transparent:true,opacity:.28,roughness:.9});
+ const back=new THREE.MeshStandardMaterial({color:0xd8ccff,transparent:true,opacity:.1,roughness:.9});
  let bk='';const line=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xff6fa5,transparent:true,opacity:.6}));scene.add(line);
  function build(g,k){const key2=[g.L,g.R,g.top,g.bot,k].join();if(key2===bk)return;bk=key2;boxG.clear();const w=(g.R-g.L)*k,h=(g.bot-g.top)*k,cx=((g.L+g.R)/2-innerWidth/2)*k,cy=-((g.top+g.bot)/2-innerHeight/2)*k,d=3;
   const pl=new THREE.Mesh(new RoundedBoxGeometry(w+.5,h+.5,.3,4,.25),back);pl.position.set(cx,cy,-d/2);pl.receiveShadow=true;boxG.add(pl);
@@ -30,10 +30,14 @@ export function create(canvas,COL){
   x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(36,54,3,0,6.3);x.arc(84,54,3,0,6.3);x.fill();
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
  const FT=[face(0),face(1),face(2)],sg=new THREE.SphereGeometry(1,40,28),pg=new THREE.PlaneGeometry(1.5,1.5);
- const mats=COL.map(c=>new THREE.MeshPhysicalMaterial({color:c[1],roughness:.1,clearcoat:1,clearcoatRoughness:.05,transmission:0,envMapIntensity:.7,emissive:new THREE.Color(c[1]),emissiveIntensity:.3}));
+ const mats=COL.map(c=>new THREE.MeshPhysicalMaterial({color:c[1],roughness:.1,clearcoat:1,clearcoatRoughness:.05,transmission:0,envMapIntensity:.7,emissive:new THREE.Color(c[1]),emissiveIntensity:.3,transparent:true,opacity:.86}));
  const fm=FT.map(t=>new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));
  const pool=new Map(),V={G};
- function mk(l){const g=new THREE.Group(),b=new THREE.Mesh(sg,mats[l]);b.castShadow=true;const f=new THREE.Mesh(pg,fm[0]);f.position.z=1.03;f.scale.setScalar(.8);g.add(b,f);scene.add(g);return{g,b,f}}
+ function mk(l){const g=new THREE.Group(),b=new THREE.Mesh(sg,mats[l]);b.castShadow=true;const core=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({color:COL[l][1],transparent:true,opacity:.55}));core.scale.setScalar(.62);core.position.set(.08,-.1,-.05);g.add(core);const f=new THREE.Mesh(pg,fm[0]);f.position.z=1.03;f.scale.setScalar(.8);g.add(b,f);scene.add(g);return{g,b,f}}
+ // candy backdrop: donuts, stars, lollipops, swirls floating behind the glass
+ const star=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*6.283-1.57,rr=i%2?.42:1;star[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr)}star.closePath();
+ const candyG=[new THREE.TorusGeometry(1,.42,14,28),new THREE.ExtrudeGeometry(star,{depth:.4,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:3}).center(),new THREE.CapsuleGeometry(.5,1.3,6,14),new THREE.IcosahedronGeometry(.8,1)];
+ const cc=[0xff9ec4,0xffd36b,0x9fd8ff,0xbfa6ff,0x8fe8c8,0xff9a8a],candy=Array.from({length:22},(_,i)=>{const m=new THREE.Mesh(candyG[i%4],new THREE.MeshPhysicalMaterial({color:cc[i%6],roughness:.3,clearcoat:1,envMapIntensity:.35,emissive:cc[i%6],emissiveIntensity:.45}));m.userData={x:(Math.random()-.5)*16,y:(Math.random()-.5)*30,z:-7-Math.random()*5,s:.28+Math.random()*.5,v:.15+Math.random()*.3,r:[Math.random()*2,Math.random()*2,Math.random()*2],p:Math.random()*6};scene.add(m);return m});
  // drifting bubbles
  const bubs=Array.from({length:10},()=>{const m=new THREE.Mesh(sg,new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.22,roughness:.02,clearcoat:1,depthWrite:false}));m.userData={x:(Math.random()-.5)*14,y:(Math.random()-.5)*26,s:.25+Math.random()*.7,v:.25+Math.random()*.5,p:Math.random()*6};m.position.z=-5;scene.add(m);return m});
  V.frame=(T,rdt,B,rad,g,ghost,off,warn)=>{const k=K(),w=innerWidth,h=innerHeight;build(g,k);
@@ -45,6 +49,7 @@ export function create(canvas,COL){
   B.forEach((b,i)=>put(b,b));
   if(ghost)put('ghost',ghost,1);
   for(const [id,o] of pool)if(!seen.has(id)){scene.remove(o.g);pool.delete(id)}
+  candy.forEach(m=>{const u=m.userData;u.y+=u.v*rdt;if(u.y>17)u.y=-17;m.position.set(u.x+Math.sin(T*.5+u.p)*.5,u.y,u.z);m.scale.setScalar(u.s);m.rotation.set(T*u.r[0]*.4,T*u.r[1]*.4,T*u.r[2]*.3)});
   bubs.forEach(m=>{const u=m.userData;u.y+=u.v*rdt;if(u.y>14)u.y=-14;m.position.set(u.x+Math.sin(T*.7+u.p)*.4,u.y,-5);m.scale.setScalar(u.s)});
   cam.position.x=off[0]*k;cam.position.y=-off[1]*k;G.render()};
  return V}
