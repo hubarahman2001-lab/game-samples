@@ -27,3 +27,5 @@ Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed bloc
 - 11 Dec 2026: Hollow Lantern new look: bright daytime sky and haze, cel-shaded (toon) terrain and trees with 3-step lighting, dark outlines on trees and bushes, warmer sun, lighter darkness overlay.
 
 - 11 Dec 2026: Paper Tower dreamy anime look: pastel pink-to-lilac sky, cel-shaded blocks with dark outlines, brighter warm sun.
+
+- 11 Dec 2026: Ember Fist special move cut-in (dim, speed lines, slanted EMBER BURST banner, hit-stop).
