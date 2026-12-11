@@ -13,3 +13,6 @@ Knight vs Barbarian/Mage/Skeleton fighters (KayKit, CC0) with sword, block, hit 
 
 ## 11 Dec 2026 — Lantern Memory, Jelly Drop and Hollow Lantern are real 3D
 Lantern Memory: glowing paper lanterns over a night lake. Jelly Drop: glossy jellies in a glass box (RoomEnvironment lighting). Hollow Lantern: tile map built into a 3D world (instanced trees and grass, shimmering water, KayKit hero, elder, skeleton boss). Test: open each game and play a few seconds.
+
+## 11 Dec 2026 — Pomo (living character)
+Our own original layered character: springs move the ears, tail and scarf; eyes follow your finger; tap, drag, Hello, Dance, Sleep. Idea from the LangCore Live2D reel (AGPL, non-commercial art), but no code or art copied. Reduced-motion setting calms it (from jakubkrehel/skills, MIT). Test: open living-character/, move the finger, tap the head.
