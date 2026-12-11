@@ -21,3 +21,5 @@ Our own original layered character: springs move the ears, tail and scarf; eyes 
 Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed blocks. Orbit Catch: planets with cloud layers, rings, moons, asteroid belt, shooting stars. Jelly Drop: jelly cores and floating candy backdrop. Hollow Lantern: lighter darkness so the world shows. Still weak (honest): Ember Fist hit effects and HUD, Lantern Memory HUD, no real-phone speed test.
 
 - 11 Dec 2026: Ember Fist combat effects (3D slash crescent, spin ring, hit star with shards, block spark) and a new authored HUD (slanted bars, damage ghost, 2-segment super meter, diamond win pips, octagon timer). Test: punch, kick, block and watch the effects and bars.
+
+- 11 Dec 2026: Hollow Lantern motion layer: grass bends away from the hero, dust puffs on steps, lean/bob/squash-stretch, sword slash arc, dash trail dust, sparkling bobbing pickups, drifting light motes. Test: run through grass, swing, dash.

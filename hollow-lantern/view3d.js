@@ -12,8 +12,8 @@ export async function create(canvas,{T,MW,MH,hash}){
  scene.add(new THREE.HemisphereLight(0xa8c4ff,0x3a5a3a,.95));
  const sun=new THREE.DirectionalLight(0xffe2b8,2.3);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.bias=-.0006;sun.shadow.radius=3;scene.add(sun,sun.target);
  const lamp=new THREE.PointLight(0xffb36a,7,7,1.6);scene.add(lamp);
- const U={t:{value:0}};
- const sway=(mat,amp,f)=>{mat.onBeforeCompile=sh=>{sh.uniforms.uT=U.t;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat ph=instanceMatrix[3].x*.7+instanceMatrix[3].z*.4;transformed.x+=sin(uT*'+f+'+ph)*'+amp+'*max(position.y,0.);transformed.z+=cos(uT*'+(f*.8)+'+ph)*'+amp*.6+'*max(position.y,0.);')}};
+ const U={t:{value:0},p:{value:new THREE.Vector3(0,0,0)}};
+ const sway=(mat,amp,f,bend)=>{mat.onBeforeCompile=sh=>{sh.uniforms.uT=U.t;sh.uniforms.uP=U.p;sh.vertexShader='uniform float uT;uniform vec3 uP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat ph=instanceMatrix[3].x*.7+instanceMatrix[3].z*.4;'+(bend?'vec2 bd=instanceMatrix[3].xz-uP.xz;float bl=length(bd)+.001;float bp=smoothstep(1.3,.1,bl);transformed.xz+=bd/bl*bp*.55*max(position.y,0.)*3.;transformed.y*=1.-bp*.45;':'')+'transformed.x+=sin(uT*'+f+'+ph)*'+amp+'*max(position.y,0.);transformed.z+=cos(uT*'+(f*.8)+'+ph)*'+amp*.6+'*max(position.y,0.);')}};
  // grain texture for stone/ground
  const gc=document.createElement('canvas');gc.width=gc.height=64;{const g=gc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,64,64);for(let i=0;i<260;i++){g.fillStyle='rgba(0,0,0,'+Math.random()*.09+')';g.fillRect(Math.random()*64,Math.random()*64,1+Math.random()*3,1+Math.random()*3)}g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=2;g.strokeRect(0,0,64,64)}
  const grain=new THREE.CanvasTexture(gc);grain.colorSpace=THREE.SRGBColorSpace;
@@ -39,7 +39,7 @@ export async function create(canvas,{T,MW,MH,hash}){
   canopy=new THREE.InstancedMesh(cg,cm,tl.length);canopy.castShadow=true;
   tl.forEach(([i,j],k)=>{const h=hash(i,j,11),s=.85+h*.4;put(trees,k,i+.5,0,j+.5,s,s,s);C.set(h<.33?0x2f8a44:h<.66?0x2a7c3d:0x35964c);put(canopy,k,i+.5,0,j+.5,s,s,s,C)});add(trees,canopy);
   bushes=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.36,1).translate(0,.3,0),new THREE.MeshStandardMaterial({color:0x2f8f45,roughness:.8,flatShading:true}),Math.max(1,bl.length));bushes.castShadow=true;bl.forEach(([i,j],k)=>{const s=.9+hash(i,j,2)*.3;put(bushes,k,i+.5,0,j+.5,s,s*.85,s)});add(bushes);V.bushList=bl;
-  const gm=new THREE.MeshStandardMaterial({color:0x6fcf5e,roughness:1,flatShading:true});sway(gm,.25,2.2);
+  const gm=new THREE.MeshStandardMaterial({color:0x6fcf5e,roughness:1,flatShading:true});sway(gm,.25,2.2,true);
   const gI=new THREE.InstancedMesh(new THREE.ConeGeometry(.045,.3,4).translate(0,.15,0),gm,gl.length);gl.forEach(([x,z,h],k)=>{put(gI,k,x,0,z,1,.7+h*.8,1)});add(gI);
   const fI=new THREE.InstancedMesh(new THREE.SphereGeometry(.06,6,5).translate(0,.2,0),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6,emissive:0x333333}),Math.max(1,fl.length));fl.forEach(([x,z,h],k)=>{C.set(h<.33?0xffe14d:h<.66?0xff8fb8:0xffffff);put(fI,k,x,0,z,1,1,1,C)});add(fI);
   // props: column / block / door lock / gate glyph
@@ -82,6 +82,14 @@ export async function create(canvas,{T,MW,MH,hash}){
  // chest
  const chestG=new THREE.Group();{const bm=new THREE.MeshStandardMaterial({color:0x8a5a2b,roughness:.8}),gm=new THREE.MeshStandardMaterial({color:0xffcf4a,metalness:.6,roughness:.3,emissive:0x664400,emissiveIntensity:.4});const b=new THREE.Mesh(new THREE.BoxGeometry(.8,.4,.5),bm);b.position.y=.2;const lid=new THREE.Group();lid.position.set(0,.4,-.25);const l=new THREE.Mesh(new THREE.BoxGeometry(.8,.18,.5),bm);l.position.set(0,.09,.25);const k=new THREE.Mesh(new THREE.BoxGeometry(.1,.14,.04),gm);k.position.set(0,.03,.5);lid.add(l,k);chestG.add(b,lid);b.castShadow=l.castShadow=true;chestG.userData.lid=lid;scene.add(chestG)}
  let hero,elder,mon=new Map(),items=new Map(),arrows=[],last=new Map();
+ // ---- motion layer: dust, slash, motes, sparkles, dash trail
+ const dust=[],sl=[];const dMat=()=>new THREE.MeshBasicMaterial({color:0xe9ddc0,transparent:true,depthWrite:false});
+ const dG=new THREE.IcosahedronGeometry(.09,0),sprk=new THREE.OctahedronGeometry(.05,0);
+ const puff=(x,z,n=1,col=0xe9ddc0)=>{for(let i=0;i<n;i++){const m=new THREE.Mesh(dG,dMat());m.material.color.setHex(col);m.position.set(x+(Math.random()-.5)*.2,.06,z+(Math.random()-.5)*.2);m.userData={vx:(Math.random()-.5)*.5,vy:.5+Math.random()*.5,vz:(Math.random()-.5)*.5,t:0,L:.35+Math.random()*.2,s:.8+Math.random()*.8};scene.add(m);dust.push(m)}};
+ const cres=(()=>{const sh=new THREE.Shape();for(let i=0;i<=16;i++){const a=-1.3+i/16*2.6;sh[i?'lineTo':'moveTo'](Math.cos(a),Math.sin(a))}for(let i=16;i>=0;i--){const a=-1.3+i/16*2.6,r=1-.55*Math.cos(a*1.2);sh.lineTo(Math.cos(a)*r,Math.sin(a)*r)}return new THREE.ShapeGeometry(sh).rotateX(-Math.PI/2)})();
+ const slash=new THREE.Mesh(cres,new THREE.MeshBasicMaterial({color:0xfff2c8,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));slash.visible=false;scene.add(slash);let slT=9,wasAtk=0,stepT=0,trail=[];
+ const MN=70,mp=new Float32Array(MN*3),mg=new THREE.BufferGeometry();for(let i=0;i<MN;i++){mp[i*3]=Math.random()*20-10;mp[i*3+1]=.3+Math.random()*2.2;mp[i*3+2]=Math.random()*14-7}mg.setAttribute('position',new THREE.BufferAttribute(mp,3));
+ const motes=new THREE.Points(mg,new THREE.PointsMaterial({color:0xfff0a0,size:.07,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(motes);
  V.init=()=>{[hero,elder].forEach(R=>R&&scene.remove(R.g));hero=rig('Rogue',.62);elder=rig('Mage',.6);play(elder,'Idle');for(const[,o] of mon)scene.remove(o.g);mon.clear();for(const[,o] of items)scene.remove(o);items.clear()};
  V.proj=(gx,gy)=>{const v=new THREE.Vector3(gx/T,0,gy/T).project(cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]};
  V.frame=({pl,en,pk,pr,boss,npc,chest,chestOpen,time,dt,touch,camT,w,h,shardCols})=>{
@@ -94,6 +102,20 @@ export async function create(canvas,{T,MW,MH,hash}){
   const inv=pl.inv>0&&((time*20|0)%2);hero.g.visible=!inv;
   if(pl.atk>0)play(hero,'1H_Melee_Attack_Slice_Horizontal',1,1.6);else if(pl.dash>0)play(hero,'Running_B',0,2.2);else if(mvv>25)play(hero,'Running_B',0,1.1);else play(hero,'Idle');
   hero.mixer.update(dt);
+  { // anticipation, lean, squash and stretch on top of the clips
+   const run=mvv>25&&!(pl.atk>0),k=Math.min(1,dt*14);hero.lean=(hero.lean||0)+((run?.16:0)-(hero.lean||0))*k;
+   const bob=run?Math.abs(Math.sin(time*13))*.05:0;hero.g.position.y=bob;
+   let sx=1,sy=1;if(pl.dash>0){sx=.85;sy=1.22}else if(pl.atk>0){const a=Math.min(1,pl.atk*3);sx=1+Math.sin(a*3.14)*.12;sy=1-Math.sin(a*3.14)*.1}else if(run){sy=1+Math.sin(time*26)*.03;sx=1-Math.sin(time*26)*.02}
+   hero.sc=hero.sc||{x:1,y:1};hero.sc.x+=(sx-hero.sc.x)*Math.min(1,dt*20);hero.sc.y+=(sy-hero.sc.y)*Math.min(1,dt*20);hero.g.scale.set(hero.sc.x,hero.sc.y,hero.sc.x);hero.g.rotation.x=hero.lean;
+   if(run){stepT-=dt;if(stepT<=0){stepT=.17;puff(pl.x/T,pl.y/T,2)}}
+   if(pl.dash>0){puff(pl.x/T,pl.y/T,2,0xbfe4ff);trail.push({x:pl.x/T,z:pl.y/T,t:0})}
+   if(pl.atk>0&&!wasAtk){slT=0;slash.position.set(pl.x/T+pl.fx*.55,.55,pl.y/T+pl.fy*.55);slash.rotation.y=Math.atan2(pl.fx,pl.fy)-1.57;slash.visible=true}wasAtk=pl.atk>0?1:0;
+   if(slT<1){slT+=dt*4.5;const s=.55+slT*.9;slash.scale.set(s,1,s);slash.material.opacity=Math.max(0,1-slT);if(slT>=1)slash.visible=false}
+   U.p.value.set(pl.x/T,0,pl.y/T);
+   for(let i=dust.length-1;i>=0;i--){const m=dust[i],u=m.userData;u.t+=dt;const q=u.t/u.L;m.position.x+=u.vx*dt;m.position.y+=u.vy*dt*(1-q);m.position.z+=u.vz*dt;m.scale.setScalar(u.s*(1+q*1.5));m.material.opacity=.6*(1-q);if(q>=1){scene.remove(m);m.material.dispose();dust.splice(i,1)}}
+   for(let i=trail.length-1;i>=0;i--){const g=trail[i];g.t+=dt;if(g.t>.18)trail.splice(i,1)}
+   for(let i=0;i<MN;i++){const b=i*3;mp[b+1]+=dt*.12;mp[b]+=Math.sin(time*.7+i)*dt*.18;if(mp[b+1]>2.6)mp[b+1]=.3}
+   motes.position.set(pl.x/T,0,pl.y/T);mg.attributes.position.needsUpdate=true;motes.material.opacity=.55+.3*Math.sin(time*2);}
   elder.g.position.set(npc.x/T,0,npc.y/T);elder.g.rotation.y=Math.atan2(pl.x-npc.x,pl.y-npc.y)*.5;elder.mixer.update(dt);
   // enemies
   const seen=new Set();
@@ -110,7 +132,7 @@ export async function create(canvas,{T,MW,MH,hash}){
   if(boss&&boss.ring>=0){ring.visible=true;ring.position.set(boss.x/T,.08,boss.y/T);ring.scale.setScalar(boss.ring/T);ringM.opacity=.7*(1-boss.ring/150)}else ring.visible=false;
   if(boss&&boss.s==='charge'){lineM.visible=true;const dx=boss.tx-boss.x,dy2=boss.ty-boss.y,L=Math.hypot(dx,dy2)/T;lineM.position.set(boss.x/T,.07,boss.y/T);lineM.rotation.y=Math.atan2(dx,dy2)+Math.PI;lineM.scale.set(1,1,L);lineM.rotation.y=Math.atan2(dx,dy2)+Math.PI}else lineM.visible=false;
   // items
-  const si=new Set();for(const p of pk){si.add(p);let o=items.get(p);if(!o){if(p.t==='shard')p.col=new THREE.Color(shardCols[p.i]);o=mkItem(p);items.set(p,o)}o.position.set(p.x/T,.5+Math.sin(time*4+p.x)*.07,p.y/T);o.rotation.y=time*2}
+  const si=new Set();for(const p of pk){si.add(p);let o=items.get(p);if(!o){if(p.t==='shard')p.col=new THREE.Color(shardCols[p.i]);o=mkItem(p);items.set(p,o)}o.position.set(p.x/T,.55+Math.sin(time*4+p.x)*.1,p.y/T);o.rotation.y=time*2.4;o.scale.setScalar(1+Math.sin(time*6+p.x)*.06);if(Math.random()<dt*5){const sp=new THREE.Mesh(sprk,dMat());sp.material.color.setHex(0xfff4b0);sp.material.blending=THREE.AdditiveBlending;sp.position.set(p.x/T+(Math.random()-.5)*.4,.5+Math.random()*.4,p.y/T+(Math.random()-.5)*.4);sp.userData={vx:0,vy:.6,vz:0,t:0,L:.5,s:1.3};scene.add(sp);dust.push(sp)}}
   for(const[p,o] of items)if(!si.has(p)){scene.remove(o);items.delete(p)}
   // arrows
   while(arrows.length<pr.length){const a=new THREE.Mesh(arrowG,arrowM);scene.add(a);arrows.push(a)}arrows.forEach((a,i)=>{const p=pr[i];a.visible=!!p;if(p){a.position.set(p.x/T,.5,p.y/T);a.rotation.y=Math.atan2(p.vx,p.vy)}});
