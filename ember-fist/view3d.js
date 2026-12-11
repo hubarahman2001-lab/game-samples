@@ -3,7 +3,8 @@
 import {stage as mkStage,THREE} from '../shared/gl.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
-const OUT=new THREE.MeshBasicMaterial({color:0x0b0610,side:THREE.BackSide});OUT.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <skinning_vertex>','#include <skinning_vertex>\ntransformed+=normalize(objectNormal)*0.022;')};
+const GR=(()=>{const t=new THREE.DataTexture(new Uint8Array([95,95,95,255,170,170,170,255,235,235,235,255,255,255,255,255]),4,1,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t})();
+const OUT=new THREE.MeshBasicMaterial({color:0x0b0610,side:THREE.BackSide});OUT.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <skinning_vertex>','#include <skinning_vertex>\ntransformed+=normalize(objectNormal)*0.03;')};
 export const UNIT=72,CH=1.4;
 const HIDE={Knight:['1H_Sword_Offhand','Badge_Shield','Round_Shield','Spike_Shield','2H_Sword'],Barbarian:['1H_Axe_Offhand','2H_Axe','Mug'],Mage:['Spellbook','Spellbook_open','2H_Staff'],Skeleton_Warrior:[],Skeleton_Mage:[],Skeleton_Minion:[],Rogue:['Knife_Offhand','1H_Crossbow','2H_Crossbow','Throwable']};
 const CLIP={idle:'Idle',walk:'Running_B',punch:'1H_Melee_Attack_Slice_Horizontal',kick:'2H_Melee_Attack_Spin',special:'2H_Melee_Attack_Slice',block:'Blocking',hit:'Hit_A',jump:'Jump_Idle',ko:'Death_A',win:'Cheer'};
@@ -24,7 +25,7 @@ export async function create(canvas){
  const rim=new THREE.DirectionalLight(0x88aaff,1.8);rim.position.set(4,3,-4);scene.add(rim);
 const N=140,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*12;pp[i*3+1]=Math.random()*3.5;pp[i*3+2]=(Math.random()-.5)*3}
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
- const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffd9a0,size:.035,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
+ const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xff9a4d,size:.06,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
  V.setStage=i=>{const S=STG[i];if(V.stageGrp)scene.remove(V.stageGrp);const g=new THREE.Group();V.stageGrp=g;V.flick=[];
   for(let x=-3;x<=3;x++)for(let z=-1;z<=2;z++)g.add(prop('floor_tile_large',x*2.2,-.05,z*2.2-.2,.55));
   for(let x=-4;x<=4;x++){g.add(prop('wall',x*2.2,0,-1.9));g.add(prop('wall',x*2.2,2.2,-1.9))}
@@ -32,9 +33,10 @@ const N=140,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()
   for(const [x,n] of[[-2.2,'banner_red'],[2.2,'banner_blue'],[-6.6,'banner_blue'],[6.6,'banner_red']])g.add(prop(n,x,.55,-1.33,.5));
   for(const x of[-1.1,1.1,-3.3,3.3]){const t=prop('torch_mounted',x,1.3,-1.4,.6);g.add(t);const l=new THREE.PointLight(S.torch,9,6,1.6);l.position.set(x,1.7,-1.0);l.castShadow=false;g.add(l);V.flick.push(l)}
   g.add(prop('barrel_small',-3.2,0,-.95,.6),prop('crates_stacked',3.5,0,-.9,.45));
+  for(const [sx,rz] of[[-3.2,.35],[0,.3],[3.4,.4]]){const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.1,5.5),new THREE.MeshBasicMaterial({color:0xffe2a8,transparent:true,opacity:.05,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));sh.position.set(sx,2.2,-1.2);sh.rotation.z=rz;g.add(sh)}
   scene.add(g);scene.background=new THREE.Color(S.bg);scene.fog=new THREE.Fog(S.fog,9,26);hemi.color.set(S.amb);key.color.set(S.key)};
  const mkRig=async(name)=>{const gl=await get('../assets/chars/'+name+'.glb'),root=SU.clone(gl.scene),hide=HIDE[name]||[];
-  root.traverse(o=>{if(hide.includes(o.name))o.visible=false;if(o.isMesh||o.isSkinnedMesh){o.castShadow=true;o.frustumCulled=false}});
+  root.traverse(o=>{if(hide.includes(o.name))o.visible=false;if(o.isMesh||o.isSkinnedMesh){o.castShadow=true;o.frustumCulled=false;const m=o.material;if(m&&m.isMeshStandardMaterial){const t=new THREE.MeshToonMaterial({color:m.color.clone().multiplyScalar(.5),map:m.map,gradientMap:GR});t.name=m.name;o.material=t}}});
   const outs=[];root.traverse(o=>{if(o.isSkinnedMesh&&o.visible){const m=new THREE.SkinnedMesh(o.geometry,OUT);m.bind(o.skeleton,o.bindMatrix);m.frustumCulled=false;outs.push([o.parent,m])}});outs.forEach(([p,m])=>p.add(m));
   const box=new THREE.Box3().setFromObject(root);const k=CH/ (name.startsWith('Skeleton')?1.9:2.0);root.scale.setScalar(k);
   const grp=new THREE.Group();grp.add(root);scene.add(grp);
@@ -50,7 +52,7 @@ const N=140,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()
    r.grp.position.set((f.x-L/2)/UNIT,f.y/UNIT,0);const ty=f.face>0?Math.PI/2:-Math.PI/2;r.grp.rotation.y+=(ty-r.grp.rotation.y)*Math.min(1,rdt*16);if(f.st==='walk'&&r.cur)r.cur.timeScale=Math.min(1.6,Math.abs(f.vx||0)/70)+.3});
   while(V.ball.length<pr.length){const m=new THREE.Mesh(ballG,ballM);const l=new THREE.PointLight(0xffa040,6,4);m.add(l);scene.add(m);V.ball.push(m)}
   V.ball.forEach((m,i)=>{const p=pr[i];m.visible=!!p;if(p)m.position.set((p.x-L/2)/UNIT,p.h/UNIT,.05)});
-  {const a=dust.geometry.attributes.position;for(let i=0;i<N;i++){a.array[i*3+1]+=rdt*.12;a.array[i*3]+=Math.sin(t*.5+i)*rdt*.05;if(a.array[i*3+1]>3.6)a.array[i*3+1]=0}a.needsUpdate=true}
+  {const a=dust.geometry.attributes.position;for(let i=0;i<N;i++){a.array[i*3+1]+=rdt*.3;a.array[i*3]+=Math.sin(t*.5+i)*rdt*.05;if(a.array[i*3+1]>3.6)a.array[i*3+1]=0}a.needsUpdate=true}
   V.flick.forEach((l,i)=>{l.intensity=8+Math.sin(t*9+i*2)*1.6+Math.sin(t*23+i)*.8});
   const asp=innerWidth/innerHeight,fov=cam.fov*Math.PI/180,wUnits=L/UNIT*.8,dist=Math.max(wUnits/(2*Math.tan(fov/2)*asp),3.6/(2*Math.tan(fov/2)))/(1+zoom*1.5);
   const mid=((P.x+E.x)/2-L/2)/UNIT*.35;cam.position.set(mid+off[0]*.004,1.55+off[1]*.004+ (asp<1?.55:0),dist);cam.lookAt(mid*.8,.95-(asp<1?.05:0),0);cam.rotation.z+=off[2];
