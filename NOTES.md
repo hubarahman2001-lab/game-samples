@@ -7,3 +7,6 @@
 - 11 Dec 2026 (late): added a glow (bloom) pass to all six games and made the Ember Fist fighters about 40% bigger. Headless-tested only.
 - 11 Dec 2026 (night): Paper Tower rebuilt in real 3D with three.js (lit glossy blocks, soft shadows, bloom, sky that shifts with height). Headless-tested (software 3D, slow); real phone speed not tested.
 - 11 Dec 2026 (night): Orbit Catch rebuilt in 3D (textured planets with atmosphere, glowing ball and trail, shockwaves, star layers). Headless-tested only.
+
+## 11 Dec 2026 — Ember Fist is now real 3D
+Knight vs Barbarian/Mage/Skeleton fighters (KayKit, CC0) with sword, block, hit and death animations, in a torch-lit dungeon (KayKit props), shadows and bloom. Test: open ember-fist/, press Fight, move and hit.
