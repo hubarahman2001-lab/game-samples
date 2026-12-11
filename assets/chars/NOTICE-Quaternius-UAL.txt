@@ -1,0 +1,1 @@
+UAL1.glb is the Quaternius Universal Animation Library (Standard), CC0 1.0 public domain. Source: opengameart.org/content/universal-animation-library. Only its animations are used, retargeted to the anime fighters at load.

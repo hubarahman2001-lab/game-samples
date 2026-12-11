@@ -47,3 +47,4 @@ Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed bloc
 - 12 Dec 2026: floating islands are back as soft lumpy rock with grass, round trees and waterfalls (no cones); camera closer. A fight-stance pose edit was tried and removed (it bent the fighters backwards).
 - 12 Dec 2026: anime fighters now use the pack Idle_Combat crouch as their standing pose (retargeted from Skeleton_Warrior.glb); sky colours deeper.
 - 12 Dec 2026: removed the crouch idle (it looked wrong); fighters use the normal Idle again. Better animation source found: Quaternius Universal Animation Library 2 (CC0), but quaternius.com, opengameart.org and quaternius.itch.io are blocked here.
+- 12 Dec 2026: anime fighters now move with Quaternius Universal Animation Library clips (CC0): guard stance, jab, hit, knockout, walk, dance win, spell shot. KayKit clips still used for kick, block. File assets/chars/UAL1.glb is 6.6 MB.
