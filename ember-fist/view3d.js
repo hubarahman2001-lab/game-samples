@@ -11,16 +11,17 @@ const ONCE=new Set(['punch','kick','special','hit','ko','win']);
 const TOTAL={punch:.29,kick:.43,special:.63};
 const STG=[{fog:0x1a0f22,bg:0x120a1a,torch:0xff9a4a,amb:0x6a4a7a,key:0xffd9b0},{fog:0x06201f,bg:0x041513,torch:0x5fffc0,amb:0x3a7a70,key:0xb8fff0},{fog:0x240804,bg:0x180503,torch:0xff4a1a,amb:0x7a3a2a,key:0xffb080}];
 export async function create(canvas){
- const G=mkStage(canvas,{bloom:.32,thr:.82,rad:.6,exposure:1.05}),{scene,cam}=G;
+ const G=mkStage(canvas,{bloom:.32,thr:.82,rad:.6,exposure:.95}),{scene,cam}=G;
  const ld=new GLTFLoader(),cache={};
  const get=async u=>cache[u]||(cache[u]=await ld.loadAsync(u));
  const V={G,rigs:[],flick:[],stageGrp:null,ball:[]};
  V.load=async names=>{for(const n of names)await get('../assets/chars/'+n+'.glb');for(const n of['floor_tile_large','wall','pillar_decorated','banner_red','banner_blue','torch_mounted','barrel_small','crates_stacked'])await get('../assets/props/'+n+'.glb')};
  const prop=(n,x,y,z,s=.55,ry=0)=>{const o=SU.clone(cache['../assets/props/'+n+'.glb'].scene);o.scale.setScalar(s);o.position.set(x,y,z);o.rotation.y=ry;o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});return o};
  // lights
- const hemi=new THREE.HemisphereLight(0xffffff,0x221122,.7);scene.add(hemi);
+ const hemi=new THREE.HemisphereLight(0xffffff,0x221122,.75);scene.add(hemi);
  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-3,6,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-5,right:5,top:4,bottom:-2,near:1,far:20});key.shadow.bias=-.0005;key.shadow.radius=4;scene.add(key);
- const rim=new THREE.DirectionalLight(0x88aaff,1.1);rim.position.set(4,3,-4);scene.add(rim);
+ const fill=new THREE.DirectionalLight(0xfff2e6,1.0);fill.position.set(0,2.5,9);scene.add(fill);
+ const rim=new THREE.DirectionalLight(0x88aaff,1.8);rim.position.set(4,3,-4);scene.add(rim);
 const N=140,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*12;pp[i*3+1]=Math.random()*3.5;pp[i*3+2]=(Math.random()-.5)*3}
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
  const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffd9a0,size:.035,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
