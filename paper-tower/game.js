@@ -1,6 +1,6 @@
 // © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 import {$,fit,tone,store,loop} from '../shared/kit.js';
-import {Juice,ease} from '../shared/juice.js';
+import {Juice,ease,bloom} from '../shared/juice.js';
 const c=$('#c'),x=c.getContext('2d');fit(c);const J=new Juice();
 const COL=['#ff8a5c','#ffc65c','#ff6f91','#7be0b4','#6ec1ff','#b79cff'],H=34,MAXW=()=>Math.min(innerWidth*.6,250);
 const SKY=[[0,[28,107,115],[10,43,54]],[10,[60,70,150],[20,22,70]],[26,[44,30,96],[11,10,36]],[48,[14,10,34],[2,2,10]]];
@@ -38,7 +38,7 @@ loop(rdt=>{const w=W(),h=innerHeight,dt=J.step(rdt);time+=rdt;sh+=(score-sh)*Mat
  S.forEach((s,i)=>{s.lt+=rdt;const y=sy(i);if(y>h+H||y<-H*2)return;const lt=Math.min(1,s.lt/.5),yo=-(1-ease.out(Math.min(1,s.lt/.18)))*22,sq=.78+.22*ease.elastic(lt),sw=i>4?Math.sin(time*1.4+i*.35)*Math.min(5,i*.09):0;slab(s.x+sw,y+yo,s.w,i,1,s.lt<.5?sq:1)});
  if(cur&&st==='play'){cur.tr.forEach((q,k)=>slab(q[0],sy(S.length),cur.w,S.length,.08+k/cur.tr.length*.06));slab(cur.x,sy(S.length),cur.w,S.length);x.fillStyle='rgba(255,255,255,.07)';const tp=S[S.length-1];x.fillRect(tp.x,sy(S.length)+H,tp.w,h)}
  cut=cut.filter(q=>{q.vy+=1500*rdt;q.y=(q.y??sy(q.i));q.y+=q.vy*rdt;q.x+=q.vx*rdt;q.rot+=q.vr*rdt;slab(q.x,q.y,q.w,q.i,Math.max(0,1-q.vy/1500),1,q.rot);return q.y<h+100});
- J.draw(x);J.end(x)});
+ J.draw(x);J.end(x);bloom(c,x,.3)});
 function start(){reset();st='play';$('#sc').textContent=0;$('#title').classList.add('hide');$('#over').classList.add('hide')}
 $('#go').onclick=e=>{e.stopPropagation();start()};$('#retry').onclick=e=>{e.stopPropagation();start()};
 addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.back'))return;drop()});

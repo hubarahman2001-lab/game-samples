@@ -1,6 +1,6 @@
 // © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 import {$,fit,tone,store,loop} from '../shared/kit.js';
-import {Juice,ease} from '../shared/juice.js';
+import {Juice,ease,bloom} from '../shared/juice.js';
 const c=$('#c'),x=c.getContext('2d');fit(c);const J=new Juice();let T=0;const bub=Array.from({length:12},()=>({x:Math.random(),y:Math.random(),r:6+Math.random()*16,v:.02+Math.random()*.04,p:Math.random()*6}));
 const R=[15,21,28,36,45,56,68,82],COL=[['#ff8fb8','#e0457f'],['#ffb36b','#e57d1f'],['#ffe36b','#e0b400'],['#9be26b','#4aab22'],['#5fe3c4','#12a58a'],['#6bb8ff','#2a6fd6'],['#b08cff','#6a3fd6'],['#ff7f7f','#d63a3a']];
 let st='title',B=[],score=0,best=store.get('jd-best'),mx=200,nxt=0,cool=0,warn=0,pop=[],sq=[];
@@ -30,7 +30,7 @@ loop(rdt=>{const g=geo(),w=innerWidth,h=innerHeight,dt=J.step(rdt);T+=rdt;x.clea
   x.setLineDash([10,9]);x.strokeStyle=warn>0?'rgba(255,60,110,'+(.5+.5*Math.sin(performance.now()/110))+')':'#ff6fa588';x.lineWidth=3;x.beginPath();x.moveTo(g.L+6,g.line);x.lineTo(g.R-6,g.line);x.stroke();x.setLineDash([]);
   B.forEach(b=>jelly(b.x,b.y,b.l,b.sq));
   if(st==='play'||st==='title'){const r=rad(nxt),px=Math.max(g.L+r,Math.min(g.R-r,mx));x.strokeStyle='#2b2a6b33';x.lineWidth=2;x.setLineDash([4,8]);x.beginPath();x.moveTo(px,g.top+r*2);x.lineTo(px,g.bot);x.stroke();x.setLineDash([]);if(cool<=0)jelly(px,g.top+r-6,nxt,0,.95);else jelly(px,g.top+r-6,nxt,0,.3)}
-  J.draw(x);J.end(x)});
+  J.draw(x);J.end(x);bloom(c,x,.22)});
 function end(){st='over';J.add(.9);tone(150,.6,'sawtooth',.07,.4);const nb=score>best;if(nb){best=score;store.set('jd-best',best)}$('#fs').textContent=score;$('#fb').textContent=nb?'A new best squish.':'Best: '+best;$('#over').classList.remove('hide')}
 function start(){B=[];score=0;warn=0;nxt=0;cool=0;J.p=[];$('#sc').textContent=0;st='play';$('#title').classList.add('hide');$('#over').classList.add('hide')}
 $('#go').onclick=e=>{e.stopPropagation();start()};$('#retry').onclick=e=>{e.stopPropagation();start()};

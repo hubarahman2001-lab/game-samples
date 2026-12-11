@@ -1,7 +1,7 @@
 // © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 import {$,fit,tone,noise,store,loop} from '../shared/kit.js';
 import {STAGES,stage,fighter} from './draw.js';
-import {Juice,ease} from '../shared/juice.js';
+import {Juice,ease,bloom} from '../shared/juice.js';
 const c=$('#c'),x=c.getContext('2d');fit(c);const J=new Juice();let lastB='',cp=1,lowT=0;
 const WH=l=>({...l,gi:'#fff',gi2:'#fff',belt:'#fff',pants:'#fff',pants2:'#fff',skin:'#fff',hair:'#fff',scarf:'#fff'}),TI=l=>({...l,gi:l.scarf,gi2:l.scarf,belt:l.scarf,pants:l.scarf,pants2:l.scarf,skin:l.scarf,hair:l.scarf});
 const SX=v=>v*s,SY=v=>gy-v*s;
@@ -14,7 +14,7 @@ const FOES=[
 const G=1500,ATK={punch:{w:.07,a:.09,r:.13,dmg:7,reach:46,hs:.3,kb:130},kick:{w:.13,a:.1,r:.2,dmg:11,reach:62,hs:.42,kb:220},special:{w:.28,a:.05,r:.3,dmg:14}};
 let st='title',fi=0,pw=0,ew=0,round=1,timer=60,phase='intro',pt=0,stop=0,ts=1,shake=0,banner='',bt=0,time=0,fx=[],pr=[],P,E,ai,keys={},combo={n:0,t:0,who:null},L=420,s=1,gy=600;
 const mk=(look,xx,face)=>({look,x:xx,y:0,vy:0,vx:0,face,hp:100,meter:0,st:'idle',t:0,at:null,hs:0,kb:0,seed:Math.random()*6,wp:0,ext:0,done:0,ko:0});
-function layout(){const w=innerWidth,h=innerHeight,pad=document.body.classList.contains('touch')?196:40;gy=h-pad-18;s=Math.min(w/420,gy/330);L=w/s}
+function layout(){const w=innerWidth,h=innerHeight,pad=document.body.classList.contains('touch')?196:40;gy=h-pad-18;s=Math.min(w/310,gy/300);L=w/s}
 function setup(){layout();P=mk(REN,L*.3,1);E=mk(FOES[fi].look,L*.7,-1);ai={think:.5,cd:1,intent:'wait',fire:0};pr=[];fx=[];phase='intro';pt=0;timer=60;banner='ROUND '+round;bt=0;tone(220,.3,'sawtooth',.05)}
 function spark(px,py,col,n=8,sp=160){J.burst(SX(px),SY(py),{n,col,speed:sp*s*1.1,life:.45,size:4*s,g:260*s})}
 function start(){document.body.classList.remove('titling');fi=0;pw=ew=0;round=1;setup();st='play';$('#title').classList.add('hide');$('#over').classList.add('hide')}
@@ -95,7 +95,7 @@ loop(rdt=>{const w=innerWidth,h=innerHeight;if(x.canvas.width!==Math.floor(w*Mat
   cp=Math.min(1,cp+rdt*5);if(combo.n>1&&combo.t>0){const cs=1+.5*(1-ease.out(cp));x.save();x.translate(w/2,gy-170*s);x.rotate(-.05);x.scale(cs,cs);x.font='26px Bg';x.textAlign='center';x.fillStyle='#ffcf5a';x.shadowColor='#000';x.shadowBlur=6;x.fillText(combo.n+' HIT',0,0);x.restore()}
   if(banner!==lastB){lastB=banner;if(banner){J.add(banner==='FIGHT!'||banner==='K.O.'?.6:.25);if(banner==='FIGHT!')J.ring(w/2,gy*.45,{col:'#ffd9a0',r1:w*.6,life:.5,w:8})}}
   if(banner&&st==='play'){const k=Math.min(1,bt*5),sz=(banner.length>7?44:64)*(1+(1-ease.out(k))*.9);x.globalAlpha=k;x.font=sz+'px Bg';x.textAlign='center';x.lineWidth=7;x.strokeStyle='#a62a14';x.strokeText(banner,w/2,gy*.45);x.fillStyle='#ffd9a0';x.fillText(banner,w/2,gy*.45);x.globalAlpha=1}}
- x.restore()});
+ x.restore();bloom(c,x,.38)});
 const K={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyJ:'punch',KeyK:'kick',KeyL:'block',ShiftLeft:'block',KeyU:'special',Space:'special'};
 addEventListener('keydown',e=>{const k=K[e.code];if(k){keys[k]=1;e.preventDefault()}});addEventListener('keyup',e=>{const k=K[e.code];if(k&&!(k==='punch'||k==='kick'||k==='special'))keys[k]=0;else if(k)keys[k]=0});
 document.querySelectorAll('.pb').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();keys[k]=1;b.classList.add('on')},off=e=>{keys[k]=0;b.classList.remove('on')};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,off))});

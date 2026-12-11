@@ -1,6 +1,6 @@
 // © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 import {$,fit,tone,store,loop} from '../shared/kit.js';
-import {Juice,ease} from '../shared/juice.js';
+import {Juice,ease,bloom} from '../shared/juice.js';
 const c=$('#c'),x=c.getContext('2d');fit(c);const J=new Juice();let time=0,pulse=0,lines=[];
 const PAL=[['#ffb27a','#c4562f'],['#8fd3ff','#2e6fb0'],['#c9a6ff','#6a3fb5'],['#ffd86e','#b3801a'],['#7fe3c0','#1f8a6a'],['#ff8fb0','#b03a62']];
 let st='title',P=[],b,cam={x:0,y:0},score=0,best=store.get('oc-best'),tr=[],cur=0,fly=0,burst=[];
@@ -34,7 +34,7 @@ loop(rdt=>{
     if(i===cur+1||i===cur&&0){x.strokeStyle='rgba(243,236,216,.55)';x.lineWidth=2;x.beginPath();x.arc(X,Y,p.r+34+Math.sin(time*4)*3,0,6.3);x.stroke()}x.restore()});
   if(b.fly&&Math.random()<.9)J.burst(b.x,b.y,{n:1,col:'#ffe9b0',speed:14,life:.5,size:6,drag:.9});
   const bx=sx(b.x),by=sy(b.y),bp=1+.12*Math.sin(time*9);x.save();x.globalCompositeOperation='lighter';const bg=x.createRadialGradient(bx,by,0,bx,by,38*bp);bg.addColorStop(0,'rgba(255,240,200,.95)');bg.addColorStop(.3,'rgba(255,200,120,.35)');bg.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=bg;x.beginPath();x.arc(bx,by,38*bp,0,6.3);x.fill();x.restore();x.fillStyle='#fffbea';x.beginPath();x.arc(bx,by,7,0,6.3);x.fill();
-  x.save();x.translate(w/2-cam.x,h/2-cam.y);J.draw(x);x.restore();J.end(x);
+  x.save();x.translate(w/2-cam.x,h/2-cam.y);J.draw(x);x.restore();J.end(x);bloom(c,x,.45);
 });
 function start(){reset();st='play';$('#sc').textContent=0;$('#title').classList.add('hide');$('#over').classList.add('hide')}
 $('#go').onclick=e=>{e.stopPropagation();start()};$('#retry').onclick=e=>{e.stopPropagation();start()};

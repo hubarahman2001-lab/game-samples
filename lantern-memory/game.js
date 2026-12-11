@@ -1,6 +1,6 @@
 // © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 import {$,fit,tone,store,loop} from '../shared/kit.js';
-import {Juice,ease} from '../shared/juice.js';
+import {Juice,ease,bloom} from '../shared/juice.js';
 const c=$('#c'),x=c.getContext('2d');fit(c);const J=new Juice();let shown=0,rp=1,T=0,dim=0,wave=-1;const far=Array.from({length:9},()=>({x:Math.random(),y:Math.random(),s:.25+Math.random()*.35,v:.01+Math.random()*.02,p:Math.random()*6,c:['#ff5d5d','#ffa63d','#ffe066','#5de0a0','#6bb8ff'][Math.random()*5|0]}));
 const L=[{c:'#ff5d5d',f:262},{c:'#ffa63d',f:294},{c:'#ffe066',f:330},{c:'#5de0a0',f:392},{c:'#6bb8ff',f:440}];
 let st='title',seq=[],pi=0,glow=[0,0,0,0,0],round=0,best=store.get('lm-best'),tm=0,q=[],emb=[];
@@ -31,7 +31,7 @@ loop(rdt=>{const w=innerWidth,h=innerHeight,dt=J.step(rdt);T+=rdt;dim=Math.max(0
   for(let i=0;i<5;i++)lantern(i);
   x.fillStyle='#ffe9c9';x.font='italic 72px Is,serif';x.textAlign='center';if(round!==shown){shown=round;rp=0}rp=Math.min(1,rp+rdt*4);const rs=1+.35*(1-ease.out(rp))*Math.sin(rp*3.14);x.save();x.translate(w*.5,h*.22);x.scale(rs,rs);x.shadowColor='#ffb066';x.shadowBlur=18;x.fillText(st==='title'?'':round||'',0,0);x.restore();
   if(dim>0){x.fillStyle='rgba(20,0,10,'+dim*.35+')';x.fillRect(-50,-50,w+100,h+100)}
-  J.draw(x);J.end(x)});
+  J.draw(x);J.end(x);bloom(c,x,.5)});
 function start(){seq=[];round=0;glow=[0,0,0,0,0];$('#title').classList.add('hide');$('#over').classList.add('hide');setTimeout(play,350)}
 $('#go').onclick=e=>{e.stopPropagation();start()};$('#retry').onclick=e=>{e.stopPropagation();start()};
 addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.back'))return;tap(e.clientX,e.clientY)});

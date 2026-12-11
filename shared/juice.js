@@ -22,3 +22,9 @@ export class Juice{
   for(const t of this.txt){const k=t.t/t.l,sc=k<.2?ease.back(k/.2):1;c.save();c.globalAlpha=Math.min(1,(1-k)*2);c.translate(t.x*s,t.y*s);c.scale(sc,sc);c.font='900 '+t.size*s+'px '+t.font;c.textAlign='center';c.lineWidth=5*s;c.strokeStyle='rgba(0,0,0,.45)';c.strokeText(t.s,0,0);c.fillStyle=t.col;c.fillText(t.s,0,0);c.restore()}
   if(this.flash>0){c.save();c.globalAlpha=this.flash*.35*this.k;c.fillStyle=this.flashCol;c.fillRect(-50,-50,9999,9999);c.restore()}}
 }
+// Cheap bloom: squash the frame small, square it so only bright parts survive, blur by scaling, add it back.
+const bl={};
+export function bloom(c,x,str=.4){const w=c.width,h=c.height;if(!bl.a||bl.w!==w){bl.w=w;bl.a=document.createElement('canvas');bl.b=document.createElement('canvas');bl.a.width=Math.max(8,w>>3);bl.a.height=Math.max(8,h>>3);bl.b.width=Math.max(4,w>>5);bl.b.height=Math.max(4,h>>5);bl.ax=bl.a.getContext('2d');bl.bx=bl.b.getContext('2d')}
+ const a=bl.ax,b=bl.bx;a.globalCompositeOperation='source-over';a.clearRect(0,0,bl.a.width,bl.a.height);a.drawImage(c,0,0,bl.a.width,bl.a.height);a.globalCompositeOperation='multiply';a.drawImage(bl.a,0,0);a.drawImage(bl.a,0,0);
+ b.clearRect(0,0,bl.b.width,bl.b.height);b.drawImage(bl.a,0,0,bl.b.width,bl.b.height);
+ x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='lighter';x.globalAlpha=str;x.drawImage(bl.a,0,0,w,h);x.globalAlpha=str*.8;x.drawImage(bl.b,0,0,w,h);x.restore()}

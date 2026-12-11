@@ -1,7 +1,7 @@
 // © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 import {$,fit,tone,noise,loop} from '../shared/kit.js';
 import {T,MW,MH,CS,SOLID,build,tile,tree} from './world.js';
-import {Juice,ease} from '../shared/juice.js';
+import {Juice,ease,bloom} from '../shared/juice.js';
 const c=$('#c'),x=c.getContext('2d');fit(c);const J=new Juice();let trees=[],waters=[],amb=0;
 const touch=matchMedia('(pointer:coarse)').matches||innerWidth<700||/touch=1/.test(location.search);if(touch)document.body.classList.add('touch');
 const hsh=(i,j)=>(Math.sin(i*12.9898+j*78.233)*43758.5453)%1,SH=[{c:'#62e88a',n:'Forest'},{c:'#ffc04d',n:'Ruins'},{c:'#6fd6ff',n:'Lake'}];
@@ -110,7 +110,7 @@ function render(w,h){const d=Math.min(devicePixelRatio||1,2);z=Math.min(w/(11*T)
  const L=[{y:npc.y,f:elder},{y:chest.y,f:chestDraw},{y:pl.y,f:hero}];en.forEach(e=>L.push({y:e.y,f:()=>foe(e)}));for(const t of trees){const X=t.i*T,Y=t.j*T;if(X<vx0||X>vx1||Y<vy0||Y>vy1)continue;L.push({y:Y+29,f:()=>{const sw=Math.sin(time*1.25+t.i*.7+t.j*.4)*.022+Math.sin(time*.4+t.i*.2)*.012;x.save();x.translate(X+16,Y+29);x.rotate(sw);x.translate(-X-16,-Y-29);tree(x,t.i,t.j);x.restore()}})}pk.forEach(p=>L.push({y:p.y-4,f:()=>item(p)}));L.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
  pr.forEach(p=>{x.save();x.translate(p.x,p.y);x.rotate(Math.atan2(p.vy,p.vx));x.fillStyle='#e8e2d0';x.fillRect(-7,-1,14,2);x.fillStyle='#ff6b6b';x.beginPath();x.moveTo(7,-3);x.lineTo(11,0);x.lineTo(7,3);x.fill();x.restore()});
  J.draw(x);
- x.setTransform(d,0,0,d,0,0);
+ x.setTransform(d,0,0,d,0,0);bloom(c,x,.3);
  const lit=win?3:shards.filter(v=>v).length,A=win?0:.62-lit*.15,px=(pl.x-cam.x)*z+w/2,py=(pl.y-cam.y)*z+h/2,r0=(150+lit*50)*z,gr=x.createRadialGradient(px,py,r0*.35,px,py,r0*2.1);gr.addColorStop(0,'rgba(6,8,28,0)');gr.addColorStop(1,'rgba(6,8,28,'+A+')');x.fillStyle=gr;x.fillRect(0,0,w,h);
 
  x.save();x.globalCompositeOperation='lighter';const lg=x.createRadialGradient(px,py,0,px,py,110*z);lg.addColorStop(0,'rgba(255,190,110,.17)');lg.addColorStop(1,'rgba(255,190,110,0)');x.fillStyle=lg;x.fillRect(0,0,w,h);x.restore();
