@@ -80,12 +80,14 @@ function addHead(root,name,P){const hd=root.getObjectByName('head'),hm=root.getO
  add(new THREE.SphereGeometry(r*1.1,24,16,0,6.3,0,1.75),H,0,.04,-.12,1,1.04);
  [[-.62,.78,.1,.9,.5],[0,.95,.12,1.2,0],[.62,.78,.1,.9,-.5],[-.3,.82,-.5,1,.9],[.3,.84,-.5,1,-.9]].forEach(([x,y,z,s,rz])=>{const m=add(cone,H,x,y,z,s);m.rotation.z=rz;m.rotation.x=-.5});
  [[-.6,.45,.78,.7],[-.2,.55,.9,.75],[.22,.55,.9,.75],[.62,.45,.78,.7]].forEach(([x,y,z,s],i)=>{const m=add(new THREE.ConeGeometry(.26*r,.8*r,5),H,x,y,z,s);m.rotation.x=Math.PI+.25;m.rotation.z=(i<2?.2:-.2)});
+ [[-1.02,-.1,.15],[1.02,-.1,.15]].forEach(([x,y,z],i)=>{const m=add(new THREE.ConeGeometry(.26*r,1.1*r,5),H,x,y,z,1);m.rotation.x=Math.PI;m.rotation.z=i?-.12:.12});
+ add(new THREE.SphereGeometry(r*1.06,20,14,0,6.3,.9,1.1),H,0,.1,-.28,1,1.04);
  if(P.long){const tail=add(new THREE.ConeGeometry(.5*r,1.9*r,7),H,0,-.55,-.85,1);tail.rotation.x=-.25}}
 const mkRig=async(name,P)=>{const gl=await get('../assets/chars/'+name+'.glb'),root=SU.clone(gl.scene),hide=HIDE[name]||[];
-  root.traverse(o=>{if(hide.includes(o.name))o.visible=false;if(o.isMesh||o.isSkinnedMesh){o.castShadow=true;o.frustumCulled=false;const m=o.material;if(m&&m.isMeshStandardMaterial){const t=new THREE.MeshToonMaterial({color:m.color.clone().multiplyScalar(.5),map:m.map,gradientMap:GR});t.name=m.name;o.material=t}}});
+  root.traverse(o=>{if(hide.includes(o.name))o.visible=false;if(o.isMesh||o.isSkinnedMesh){o.castShadow=true;o.frustumCulled=false;const m=o.material;if(m&&m.isMeshStandardMaterial){const t=new THREE.MeshToonMaterial({color:(P&&P.outfit?new THREE.Color(1,1,1).lerp(new THREE.Color(P.outfit),.6):m.color.clone()).multiplyScalar(.52),map:m.map,gradientMap:GR});t.name=m.name;o.material=t}}});
   if(P){const nm=name;['_Helmet','_Hat','_Head'].forEach(s=>{const o=root.getObjectByName(nm+s);if(o){if(s==='_Head')addHead(root,nm,P);o.visible=false}})}
   const outs=[];root.traverse(o=>{if(o.isSkinnedMesh&&o.visible){const m=new THREE.SkinnedMesh(o.geometry,OUT);m.bind(o.skeleton,o.bindMatrix);m.frustumCulled=false;outs.push([o.parent,m])}});outs.forEach(([p,m])=>p.add(m));
-  const box=new THREE.Box3().setFromObject(root);const k=CH/ (name.startsWith('Skeleton')?1.9:2.0);root.scale.setScalar(k);
+  const box=new THREE.Box3().setFromObject(root);const k=CH/ (name.startsWith('Skeleton')?1.9:2.0);root.scale.set(k*(P?.86:1),k*(P?1.06:1),k*(P?.86:1));
   const grp=new THREE.Group();grp.add(root);scene.add(grp);
   const mixer=new THREE.AnimationMixer(root),act={};for(const c of gl.animations)act[c.name]=mixer.clipAction(c);
   return{grp,root,mixer,act,cur:null,key:'',name,gl}};
