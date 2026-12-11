@@ -33,3 +33,5 @@ Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed bloc
 - 11 Dec 2026: Ember Fist story: Ren relights her dojo flame by beating the keepers of three hearths; a dialogue card before each fight and an ending line. Test: start a fight, tap to skip.
 
 - 11 Dec 2026: Ember Fist anime look: cel-shaded characters (3-step toon), bolder ink outline, floating embers, soft light shafts.
+
+- 11 Dec 2026: Ember Fist new fantasy arena: painted sky per fight (blossom dusk, jade mist, ember storm), floating islands, clouds, glowing rune floor, red gate with lanterns, drifting petals. Replaces the dungeon.
