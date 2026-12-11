@@ -39,3 +39,4 @@ Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed bloc
 - 11 Dec 2026: Ember Fist fighters are now real anime VRM characters (pixiv three-vrm sample, free licence) driven by the KayKit fight animations retargeted at load. Hair and outfit tinted per fighter. Test: start a fight and watch punch, kick, block.
 
 - 11 Dec 2026: Ember Fist fighters are four different CC0 VRoid anime characters with their own outfits (Vita, Sakurada Fumiriya, Sendagaya Shino, Darkness Shibu), textures shrunk to 1024 px.
+- 11 Dec 2026: Ren now wears original cat-ear headphones (drawn in code), a blue-white take on the look she liked.

@@ -104,6 +104,11 @@ const mkVrm=async(P)=>{const l=new GLTFLoader();l.register(p=>new VRMLoaderPlugi
  vrm.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});
  const hb=new THREE.Box3().setFromObject(vrm.scene),k=CH/(hb.max.y-hb.min.y),grp=new THREE.Group();
  const clips=await mkVrmClips(vrm,v0);if(v0)VRMUtils.rotateVRM0(vrm);
+ if(P.cat){vrm.scene.updateMatrixWorld(true);const hd=vrm.humanoid.getNormalizedBoneNode('head'),hy=new THREE.Vector3();hd.getWorldPosition(hy);const H=hb.max.y-hy.y,cy=H*.5,
+  M=c=>new THREE.MeshToonMaterial({color:c,gradientMap:GR}),w=M(0xf2f6ff),c2=M(0x35c8f0),pk=M(0xff9ec4),O=new THREE.MeshBasicMaterial({color:0x14213a,side:THREE.BackSide}),add=(g,m,x,y,z,rx,rz)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx||0,0,rz||0);hd.add(o);const h=new THREE.Mesh(g,O);h.position.copy(o.position);h.rotation.copy(o.rotation);h.scale.setScalar(1.12);hd.add(h);return o};
+  add(new THREE.TorusGeometry(.108,.009,8,28,Math.PI),w,0,cy,0);
+  for(const s of[-1,1]){add(new THREE.CylinderGeometry(.046,.046,.034,18),w,s*.112,cy,0,0,Math.PI/2);add(new THREE.CylinderGeometry(.03,.03,.04,16),c2,s*.116,cy,0,0,Math.PI/2);
+   add(new THREE.ConeGeometry(.042,.085,3),w,s*.062,cy+.108,0,0,-s*.32);add(new THREE.ConeGeometry(.022,.05,3),pk,s*.062,cy+.1,.012,0,-s*.32)}}
  vrm.scene.scale.setScalar(k);grp.add(vrm.scene);scene.add(grp);
  const mixer=new THREE.AnimationMixer(vrm.humanoid.normalizedHumanBonesRoot),act={};for(const c of clips)act[c.name]=mixer.clipAction(c);
  return{grp,root:vrm.scene,mixer,act,cur:null,key:'',name:'vrm',vrm}};
