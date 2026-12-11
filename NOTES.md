@@ -35,3 +35,5 @@ Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed bloc
 - 11 Dec 2026: Ember Fist anime look: cel-shaded characters (3-step toon), bolder ink outline, floating embers, soft light shafts.
 
 - 11 Dec 2026: Ember Fist new fantasy arena: painted sky per fight (blossom dusk, jade mist, ember storm), floating islands, clouds, glowing rune floor, red gate with lanterns, drifting petals. Replaces the dungeon.
+
+- 11 Dec 2026: Ember Fist fighters are now real anime VRM characters (pixiv three-vrm sample, free licence) driven by the KayKit fight animations retargeted at load. Hair and outfit tinted per fighter. Test: start a fight and watch punch, kick, block.

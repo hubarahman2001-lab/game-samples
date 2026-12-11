@@ -1,0 +1,2 @@
+Anime_A.vrm: VRM1_Constraint_Twist_Sample from github.com/pixiv/three-vrm (examples/models). VRM licence 1.0 (https://vrm.dev/licenses/1.0/): avatarPermission everyone, commercial use allowed, redistribution and modification allowed. Hair and outfit colours are changed in code.
+three-vrm (MIT) is in vendor/three-vrm/.
