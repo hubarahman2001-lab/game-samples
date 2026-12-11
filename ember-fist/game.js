@@ -4,7 +4,7 @@ import {create,UNIT} from './view3d.js';
 import {Juice,ease,bloom} from '../shared/juice.js';
 const c=$('#c'),x=c.getContext('2d');fit(c);$('#go').textContent='Loading…';
 const view=await create($('#gl'));await view.load(['Knight','Barbarian','Mage','Skeleton_Warrior']);
-const MODEL=['Barbarian','Mage','Skeleton_Warrior'];$('#go').textContent='Fight';const J=new Juice();let lastB='',cp=1,lowT=0;
+const MODEL=['Barbarian','Mage','Rogue'],HP=[{hair:0xeae6f4,skin:0xe3b08c,eye:'#7a5cff',yaw:.85},{hair:0x28b894,skin:0xf4cfa8,eye:'#2fd0a0',long:1,yaw:.85},{hair:0xff7a2a,skin:0xc98a62,eye:'#ffcf3c',yaw:.85}],HREN={hair:0x2a1830,skin:0xf0c29a,eye:'#ff6a3c',yaw:-.85};$('#go').textContent='Fight';const J=new Juice();let lastB='',cp=1,lowT=0;
 const WH=l=>({...l,gi:'#fff',gi2:'#fff',belt:'#fff',pants:'#fff',pants2:'#fff',skin:'#fff',hair:'#fff',scarf:'#fff'}),TI=l=>({...l,gi:l.scarf,gi2:l.scarf,belt:l.scarf,pants:l.scarf,pants2:l.scarf,skin:l.scarf,hair:l.scarf});
 const SX=v=>view.proj(v,60,L)[0],SY=v=>view.proj(L/2,v,L)[1];
 const touch=matchMedia('(pointer:coarse)').matches||innerWidth<700||/touch=1/.test(location.search);if(touch)document.body.classList.add('touch');
@@ -17,7 +17,7 @@ const G=1500,ATK={punch:{w:.07,a:.09,r:.13,dmg:7,reach:46,hs:.3,kb:130},kick:{w:
 let st='title',fi=0,pw=0,ew=0,round=1,timer=60,phase='intro',pt=0,stop=0,ts=1,shake=0,banner='',bt=0,time=0,fx=[],pr=[],P,E,ai,keys={},combo={n:0,t:0,who:null},L=420,s=1,gy=600;
 const mk=(look,xx,face)=>({look,x:xx,y:0,vy:0,vx:0,face,hp:100,meter:0,st:'idle',t:0,at:null,hs:0,kb:0,seed:Math.random()*6,wp:0,ext:0,done:0,ko:0});
 function layout(){const w=innerWidth,h=innerHeight,pad=document.body.classList.contains('touch')?196:40;gy=h-pad-18;s=Math.min(w/250,gy/300);L=w/s}
-let rigKey='';function setup(){layout();view.setStage(FOES[fi].st);{const k=FOES[fi].name;if(rigKey!==k){rigKey=k;view.setFighters('Knight',MODEL[fi])}}P=mk(REN,L*.3,1);E=mk(FOES[fi].look,L*.7,-1);ai={think:.5,cd:1,intent:'wait',fire:0};pr=[];fx=[];phase=round===1?'story':'intro';pt=0;timer=60;banner=round===1?'':'ROUND '+round;bt=0;tone(220,.3,'sawtooth',.05)}
+let rigKey='';function setup(){layout();view.setStage(FOES[fi].st);{const k=FOES[fi].name;if(rigKey!==k){rigKey=k;view.setFighters('Knight',MODEL[fi],HREN,HP[fi])}}P=mk(REN,L*.3,1);E=mk(FOES[fi].look,L*.7,-1);ai={think:.5,cd:1,intent:'wait',fire:0};pr=[];fx=[];phase=round===1?'story':'intro';pt=0;timer=60;banner=round===1?'':'ROUND '+round;bt=0;tone(220,.3,'sawtooth',.05)}
 function spark(px,py,col,n=8,sp=160){J.burst(SX(px),SY(py),{n,col,speed:sp*s*1.1,life:.45,size:4*s,g:260*s})}
 function start(){document.body.classList.remove('titling');fi=0;pw=ew=0;round=1;setup();st='play';$('#title').classList.add('hide');$('#over').classList.add('hide')}
 function attack(f,type){if(f.at||f.hs>0||f.st==='ko')return;if(type==='special'){if(f.meter<50||f.y>0)return;f.meter-=50}f.at={type,t:0,hit:0,sp:0};f.st=type;f.vx=0;if(type==='punch')view.fx('slash',f.x,f.y+30,f.face,L);else if(type==='kick')view.fx('spin',f.x,f.y+20,f.face,L);if(type!=='special')noise(.08,.07,3000)}

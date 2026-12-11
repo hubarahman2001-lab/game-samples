@@ -35,14 +35,41 @@ const N=140,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()
   g.add(prop('barrel_small',-3.2,0,-.95,.6),prop('crates_stacked',3.5,0,-.9,.45));
   for(const [sx,rz] of[[-3.2,.35],[0,.3],[3.4,.4]]){const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.1,5.5),new THREE.MeshBasicMaterial({color:0xffe2a8,transparent:true,opacity:.05,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));sh.position.set(sx,2.2,-1.2);sh.rotation.z=rz;g.add(sh)}
   scene.add(g);scene.background=new THREE.Color(S.bg);scene.fog=new THREE.Fog(S.fog,9,26);hemi.color.set(S.amb);key.color.set(S.key)};
- const mkRig=async(name)=>{const gl=await get('../assets/chars/'+name+'.glb'),root=SU.clone(gl.scene),hide=HIDE[name]||[];
+ // original anime head (big eyes, spiky hair) fitted onto the head bone of a rig
+function animeFace(eye){const c=document.createElement('canvas');c.width=512;c.height=384;const g=c.getContext('2d');
+ for(const sx of[-1,1]){const cx=256+sx*108,cy=205;g.save();g.translate(cx,cy);g.scale(sx,1);
+  g.fillStyle='#fff';g.beginPath();g.ellipse(0,0,58,70,0,0,6.3);g.fill();
+  const ir=g.createLinearGradient(0,-60,0,66);ir.addColorStop(0,'#1a1030');ir.addColorStop(.35,eye);ir.addColorStop(1,'#ffffff');g.fillStyle=ir;g.beginPath();g.ellipse(2,6,46,62,0,0,6.3);g.fill();
+  g.fillStyle='#120a1e';g.beginPath();g.ellipse(2,4,22,30,0,0,6.3);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.ellipse(-16,-22,15,19,0,0,6.3);g.fill();g.beginPath();g.ellipse(18,28,8,9,0,0,6.3);g.fill();
+  g.strokeStyle='#120a1e';g.lineWidth=11;g.lineCap='round';g.beginPath();g.moveTo(-64,-14);g.quadraticCurveTo(-30,-84,56,-52);g.stroke();
+  g.lineWidth=8;g.beginPath();g.moveTo(-58,-96);g.quadraticCurveTo(-8,-122,54,-100);g.stroke();g.restore()}
+ g.strokeStyle='#8a3a3a';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(236,320);g.quadraticCurveTo(256,338,276,320);g.stroke();
+ g.fillStyle='rgba(255,110,120,.35)';for(const sx of[-1,1]){g.beginPath();g.ellipse(256+sx*150,290,30,14,0,0,6.3);g.fill()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function addHead(root,name,P){const hd=root.getObjectByName('head'),hm=root.getObjectByName(name+'_Head');if(!hd||!hm||!P)return;
+ root.updateMatrixWorld(true);hm.geometry.computeBoundingBox();const bb=hm.geometry.boundingBox,sz=new THREE.Vector3();bb.getSize(sz);
+ const cw=new THREE.Vector3();bb.getCenter(cw);cw.applyMatrix4(hm.matrixWorld);const ws=new THREE.Vector3();hm.getWorldScale(ws);const bs=new THREE.Vector3();hd.getWorldScale(bs);
+ const r=Math.max(sz.x,sz.y,sz.z)*.5*ws.x/bs.x*.62;
+ const grp=new THREE.Group();const q=new THREE.Quaternion();hd.getWorldQuaternion(q);grp.quaternion.copy(q.invert()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),P.yaw||0));hd.add(grp);grp.position.copy(hd.worldToLocal(cw.clone()));
+ const T3=(col)=>new THREE.MeshToonMaterial({color:new THREE.Color(col).multiplyScalar(.5),gradientMap:GR}),OL=new THREE.MeshBasicMaterial({color:0x0b0610,side:THREE.BackSide});
+ const add=(geo,mat,x,y,z,s=1,ol=1.07)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x*r,y*r,z*r);m.scale.setScalar(s);grp.add(m);if(ol){const o=new THREE.Mesh(geo,OL);o.position.copy(m.position);o.scale.setScalar(s*ol);grp.add(o)}return m};
+ add(new THREE.SphereGeometry(r,28,22),T3(P.skin),0,-.02,0,1,1.05);
+ const fc=new THREE.Mesh(new THREE.SphereGeometry(r*1.012,28,20,Math.PI/2-1.0,2.0,Math.PI/2-.62,1.3),new THREE.MeshBasicMaterial({map:animeFace(P.eye),transparent:true,side:THREE.DoubleSide,depthWrite:false}));grp.add(fc);
+ const H=T3(P.hair);const cone=new THREE.ConeGeometry(.3*r,1.1*r,6);
+ add(new THREE.SphereGeometry(r*1.1,24,16,0,6.3,0,1.75),H,0,.04,-.12,1,1.04);
+ [[-.62,.78,.1,.9,.5],[0,.95,.12,1.2,0],[.62,.78,.1,.9,-.5],[-.3,.82,-.5,1,.9],[.3,.84,-.5,1,-.9]].forEach(([x,y,z,s,rz])=>{const m=add(cone,H,x,y,z,s);m.rotation.z=rz;m.rotation.x=-.5});
+ [[-.6,.45,.78,.7],[-.2,.55,.9,.75],[.22,.55,.9,.75],[.62,.45,.78,.7]].forEach(([x,y,z,s],i)=>{const m=add(new THREE.ConeGeometry(.26*r,.8*r,5),H,x,y,z,s);m.rotation.x=Math.PI+.25;m.rotation.z=(i<2?.2:-.2)});
+ if(P.long){const tail=add(new THREE.ConeGeometry(.5*r,1.9*r,7),H,0,-.55,-.85,1);tail.rotation.x=-.25}}
+const mkRig=async(name,P)=>{const gl=await get('../assets/chars/'+name+'.glb'),root=SU.clone(gl.scene),hide=HIDE[name]||[];
   root.traverse(o=>{if(hide.includes(o.name))o.visible=false;if(o.isMesh||o.isSkinnedMesh){o.castShadow=true;o.frustumCulled=false;const m=o.material;if(m&&m.isMeshStandardMaterial){const t=new THREE.MeshToonMaterial({color:m.color.clone().multiplyScalar(.5),map:m.map,gradientMap:GR});t.name=m.name;o.material=t}}});
+  if(P){const nm=name;['_Helmet','_Hat','_Head'].forEach(s=>{const o=root.getObjectByName(nm+s);if(o){if(s==='_Head')addHead(root,nm,P);o.visible=false}})}
   const outs=[];root.traverse(o=>{if(o.isSkinnedMesh&&o.visible){const m=new THREE.SkinnedMesh(o.geometry,OUT);m.bind(o.skeleton,o.bindMatrix);m.frustumCulled=false;outs.push([o.parent,m])}});outs.forEach(([p,m])=>p.add(m));
   const box=new THREE.Box3().setFromObject(root);const k=CH/ (name.startsWith('Skeleton')?1.9:2.0);root.scale.setScalar(k);
   const grp=new THREE.Group();grp.add(root);scene.add(grp);
   const mixer=new THREE.AnimationMixer(root),act={};for(const c of gl.animations)act[c.name]=mixer.clipAction(c);
   return{grp,root,mixer,act,cur:null,key:'',name,gl}};
- V.setFighters=async(a,b)=>{for(const r of V.rigs){scene.remove(r.grp)}V.rigs=[await mkRig(a),await mkRig(b)]};
+ V.setFighters=async(a,b,pa,pb)=>{for(const r of V.rigs){scene.remove(r.grp)}V.rigs=[await mkRig(a,pa),await mkRig(b,pb)]};
  function play(r,st,at){const key=st+(at?at.type:'');if(r.key===key)return;r.key=key;const nm=CLIP[st]||'Idle',nx=r.act[nm]||r.act.Idle;if(!nx)return;nx.reset();nx.enabled=true;
   if(ONCE.has(st)){nx.setLoop(THREE.LoopOnce,1);nx.clampWhenFinished=true;const T=TOTAL[st];nx.timeScale=T?nx.getClip().duration/T:1}else{nx.setLoop(THREE.LoopRepeat,Infinity);nx.timeScale=1}
   nx.play();if(r.cur&&r.cur!==nx)r.cur.crossFadeTo(nx,.08,false);r.cur=nx}
