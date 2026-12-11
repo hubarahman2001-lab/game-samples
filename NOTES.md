@@ -40,3 +40,4 @@ Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed bloc
 
 - 11 Dec 2026: Ember Fist fighters are four different CC0 VRoid anime characters with their own outfits (Vita, Sakurada Fumiriya, Sendagaya Shino, Darkness Shibu), textures shrunk to 1024 px.
 - 11 Dec 2026: Ren now wears original cat-ear headphones (drawn in code), a blue-white take on the look she liked.
+- 11 Dec 2026: Ember Fist sword hits now leave cyan swirl arcs, and the last arena is a stormy sky with ruined pillars and an arch (from her Gemini pictures). Test: play to fight 3.
