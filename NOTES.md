@@ -23,3 +23,5 @@ Paper Tower: stone base, cloud sea, floating islands, paper cranes, trimmed bloc
 - 11 Dec 2026: Ember Fist combat effects (3D slash crescent, spin ring, hit star with shards, block spark) and a new authored HUD (slanted bars, damage ghost, 2-segment super meter, diamond win pips, octagon timer). Test: punch, kick, block and watch the effects and bars.
 
 - 11 Dec 2026: Hollow Lantern motion layer: grass bends away from the hero, dust puffs on steps, lean/bob/squash-stretch, sword slash arc, dash trail dust, sparkling bobbing pickups, drifting light motes. Test: run through grass, swing, dash.
+
+- 11 Dec 2026: Hollow Lantern new look: bright daytime sky and haze, cel-shaded (toon) terrain and trees with 3-step lighting, dark outlines on trees and bushes, warmer sun, lighter darkness overlay.
