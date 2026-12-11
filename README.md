@@ -2,10 +2,12 @@
 
 # Game Samples
 
-Four small games in plain HTML, CSS and JavaScript. No build step, no accounts, no ads. Open `index.html` or serve the folder.
+Six games in plain HTML, CSS and JavaScript. No build step, no accounts, no ads. Open `index.html` or serve the folder.
 
 | Game | What you do |
 |---|---|
+| Ember Fist | Fighting game: beat three rivals in best-of-three bouts. Punch, kick, block, build the ember bar and throw a fireball. Touch buttons or keyboard. |
+| Hollow Lantern | Action adventure: explore the vale, fight slimes, bats and skeletons, find three shards, open the temple and beat the Hollow Warden. Touch stick or keyboard. |
 | Paper Tower | Tap to drop sliding slabs and stack them. Perfect drops keep the tower wide. |
 | Orbit Catch | Orbit a planet, tap to fly off straight, land inside the next planet's ring. |
 | Lantern Memory | Watch the lanterns light up in order, then repeat the pattern. |
@@ -14,7 +16,7 @@ Four small games in plain HTML, CSS and JavaScript. No build step, no accounts, 
 Best scores are saved in the browser on your own device only. Nothing is sent anywhere.
 
 ## Design resources used (11 Dec 2026)
-- Fonts, all SIL Open Font License (licence files in `fonts/`): Fraunces, Instrument Serif, Nunito.
+- Fonts, all SIL Open Font License (licence files in `fonts/`): Fraunces, Instrument Serif, Nunito, Bungee, Cinzel.
 - No other libraries or assets. All drawing, physics and sound (small WebAudio blips) are written in this repo.
 
 ## Copyright

@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Ember Fist</title>
+<!-- © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. -->
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="style.css"></head><body class="titling">
+<canvas id="c"></canvas>
+<a class="back" href="../" aria-label="All games"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="panel" id="title"><h1>Ember<br>Fist</h1><p>Beat three fighters in best-of-three bouts. Build your ember bar, then let the fireball loose.</p><button class="btn" id="go">Fight</button><small class="keys">Keys: A D move, W jump, J punch, K kick, L block, U fireball</small></div>
+<div class="panel hide" id="over"><h2 id="fs">Defeated</h2><p id="fb"></p><button class="btn" id="retry">Rematch</button></div>
+<div id="pad">
+<div class="cl"><button data-k="up" class="pb sm"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><div class="row"><button data-k="left" class="pb"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-k="right" class="pb"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="cr"><button data-k="punch" class="pb hot"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="12" height="9" rx="3"/><path d="M8 8V6M11 8V5.5M14 8V6M17 12h3"/></svg><i>Punch</i></button><button data-k="kick" class="pb hot"><svg viewBox="0 0 24 24"><path d="M6 5v8l-2 4h11l4-3v-3h-5l-2-6z"/></svg><i>Kick</i></button><button data-k="block" class="pb"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><i>Block</i></button><button data-k="special" class="pb fire"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg><i>Fire</i></button></div>
+</div>
+<script type="module" src="game.js"></script></body></html>

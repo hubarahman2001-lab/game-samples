@@ -1,0 +1,25 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+@font-face{font-family:Bg;src:url(../fonts/bungee-latin-400-normal.woff2)}
+:root{--bg:#12060b;--ink:#fff1dc;--glass:#ffffff1a;--a:#ff5a3c;--a2:#a62a14;--btnink:#fff;--br:0}
+body{font-family:Bg,Impact,sans-serif}
+h1{font-size:76px;line-height:.9;color:#ffd9a0;text-shadow:0 5px 0 #a62a14,0 10px 24px #000a;transform:skewX(-6deg);margin-bottom:16px}
+h2{font-size:58px;line-height:1;color:#ffd9a0;text-shadow:0 4px 0 #a62a14;margin-bottom:10px}
+p{font-family:system-ui,sans-serif;font-weight:600;font-size:17px;opacity:.88;margin:0 0 24px;line-height:1.35}
+.btn{font-size:24px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);padding:16px 56px;letter-spacing:1px}
+.keys{display:none;margin-top:18px;font:600 13px system-ui;opacity:.6}
+@media(pointer:fine){.keys{display:block}}
+#pad{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:none;justify-content:space-between;align-items:flex-end;padding:0 14px;z-index:6;pointer-events:none}
+body.touch #pad{display:flex}
+#pad>div{pointer-events:auto}.cl{display:flex}
+.cl{flex-direction:column;align-items:center;gap:8px}.row{display:flex;gap:10px}
+.cr{display:grid!important;grid-template-columns:repeat(2,70px);gap:10px}
+.pb{width:70px;height:70px;border-radius:50%;border:3px solid #ffffff40;background:#ffffff18;color:#fff1dc;display:grid;place-items:center;position:relative;touch-action:none;font:inherit;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pb.sm{width:58px;height:58px}
+.pb svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pb i{position:absolute;bottom:7px;font:400 9px Bg,sans-serif;font-style:normal;letter-spacing:.5px;opacity:.85}
+.pb svg+i{bottom:6px}.pb:has(i) svg{margin-bottom:8px;width:26px;height:26px}
+.pb.hot{background:#ff5a3c55;border-color:#ff8a6c}.pb.fire{background:#ffb23c55;border-color:#ffd27a}
+.pb.on{transform:scale(.92);background:#ffffff45}
+.back{top:96px}
+.panel{padding:26px 10px;background:radial-gradient(ellipse at center,rgba(8,4,12,.72),rgba(8,4,12,0) 74%)}
+body.titling #pad{display:none!important}
