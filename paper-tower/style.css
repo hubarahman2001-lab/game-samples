@@ -1,0 +1,12 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+@font-face{font-family:Fr;font-weight:600;src:url(../fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Fr;font-weight:400;src:url(../fonts/fraunces-latin-400-normal.woff2)}
+:root{--bg:#0e3a44;--ink:#fff6e5;--glass:#fff2;--a:#ff8a5c;--a2:#c4542a;--btnink:#2a0f06;--br:14px}
+body{font-family:Fr,Georgia,serif;background:radial-gradient(120% 90% at 50% 0,#2b8a88 0,#12505a 45%,#0a2b36 100%)}
+h1{font-size:68px;line-height:.95;font-weight:600;letter-spacing:-1px;margin-bottom:16px;text-shadow:0 5px 0 #0a2b36}
+h2{font-size:96px;font-weight:600;line-height:1}
+p{font-size:18px;opacity:.85;margin:0 0 26px;line-height:1.35}
+#sc{font-size:64px;font-weight:600;display:block;text-shadow:0 4px 0 #0a2b3688}
+#nice{display:block;height:22px;font-size:18px;font-style:italic;color:#ffd27a;opacity:0}
+#nice.on{animation:nice .7s}
+@keyframes nice{0%{opacity:0;transform:translateY(8px)}25%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}

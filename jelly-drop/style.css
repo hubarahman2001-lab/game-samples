@@ -1,0 +1,8 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+@font-face{font-family:Nu;font-weight:700;src:url(../fonts/nunito-latin-700-normal.woff2)}
+:root{--bg:#cfe3ff;--ink:#2b2a6b;--glass:#2b2a6b18;--a:#ff6fa5;--a2:#c23a73;--btnink:#fff;--br:24px}
+body{font-family:Nu,system-ui,sans-serif;font-weight:700;background:linear-gradient(#cfe3ff,#e9d7ff 60%,#ffd7ec)}
+h1{font-size:72px;line-height:.95;margin-bottom:16px;color:#2b2a6b;text-shadow:0 5px 0 #fff}
+h2{font-size:96px;line-height:1;color:#ff4f95;text-shadow:0 5px 0 #fff}
+p{font-size:18px;opacity:.8;margin:0 0 26px;line-height:1.35;font-weight:700}
+#sc{font-size:54px;color:#2b2a6b;text-shadow:0 4px 0 #fff}

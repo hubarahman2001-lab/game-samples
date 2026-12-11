@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Game Samples</title>
+<!-- © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. -->
+<style>
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+@font-face{font-family:Fr;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Fr;font-weight:400;src:url(fonts/fraunces-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0;scrollbar-width:none;-webkit-tap-highlight-color:transparent}::-webkit-scrollbar{display:none}
+body{min-height:100vh;background:#0f1117;color:#f4efe6;font-family:Fr,Georgia,serif;padding:max(28px,env(safe-area-inset-top)) 20px 40px;overflow-x:hidden}
+main{max-width:760px;margin:0 auto}
+h1{font-size:clamp(44px,11vw,76px);font-weight:600;line-height:.95;letter-spacing:-1px}
+.sub{font-size:19px;opacity:.7;margin:14px 0 30px;max-width:30em;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+a.g{display:block;border-radius:22px;padding:22px 20px 20px;color:var(--ink);background:var(--bg);text-decoration:none;position:relative;overflow:hidden;box-shadow:0 8px 0 var(--sh),0 18px 30px #0007;transition:transform .12s,box-shadow .12s}
+a.g:active{transform:translateY(6px);box-shadow:0 2px 0 var(--sh),0 6px 14px #0007}
+a.g svg{width:74px;height:74px;display:block;margin-bottom:14px}
+a.g b{font-size:28px;font-weight:600;display:block}
+a.g span{font-size:16px;opacity:.8;line-height:1.35;display:block;margin-top:4px}
+footer{margin-top:34px;font-size:14px;opacity:.5}
+</style></head><body><main>
+<h1>Game<br>Samples</h1>
+<p class="sub">Small games, each with its own look. Tap one to play. Best scores stay on your phone.</p>
+<div class="grid">
+<a class="g" href="paper-tower/" style="--bg:#14525c;--ink:#fff6e5;--sh:#0a2b36"><svg viewBox="0 0 80 80"><rect x="14" y="56" width="52" height="14" rx="4" fill="#ff8a5c"/><rect x="18" y="40" width="44" height="14" rx="4" fill="#ffc65c"/><rect x="26" y="24" width="30" height="14" rx="4" fill="#6ec1ff"/><rect x="30" y="8" width="22" height="14" rx="4" fill="#b79cff"/></svg><b>Paper Tower</b><span>Time each drop and stack it high.</span></a>
+<a class="g" href="orbit-catch/" style="--bg:#10173d;--ink:#f3ecd8;--sh:#05071a"><svg viewBox="0 0 80 80" fill="none"><circle cx="30" cy="48" r="16" fill="#c9a6ff"/><circle cx="30" cy="48" r="27" stroke="#f2c46d" stroke-width="2" stroke-dasharray="3 5"/><circle cx="62" cy="16" r="8" fill="#ffb27a"/><circle cx="48" cy="30" r="3.5" fill="#fff7dc"/></svg><b>Orbit Catch</b><span>Let go at the right moment. Land in the next ring.</span></a>
+<a class="g" href="lantern-memory/" style="--bg:#3a1450;--ink:#ffe9c9;--sh:#1b0b3d"><svg viewBox="0 0 80 80"><path d="M40 4v14" stroke="#ffffff88" stroke-width="2"/><ellipse cx="40" cy="38" rx="20" ry="22" fill="#ff9f4a"/><rect x="26" y="14" width="28" height="6" rx="3" fill="#2b1030"/><rect x="26" y="56" width="28" height="6" rx="3" fill="#2b1030"/><path d="M40 62v10" stroke="#ffd9a0" stroke-width="2.5"/><circle cx="40" cy="74" r="3" fill="#ffd9a0"/></svg><b>Lantern Memory</b><span>Watch the glow, then repeat it.</span></a>
+<a class="g" href="jelly-drop/" style="--bg:#dfe6ff;--ink:#2b2a6b;--sh:#9aa7e6"><svg viewBox="0 0 80 80"><circle cx="40" cy="42" r="30" fill="#ff8fb8"/><ellipse cx="28" cy="26" rx="8" ry="4.5" fill="#fff" opacity=".6" transform="rotate(-30 28 26)"/><circle cx="31" cy="42" r="3.5" fill="#2b2a6b"/><circle cx="49" cy="42" r="3.5" fill="#2b2a6b"/><path d="M33 51q7 7 14 0" stroke="#2b2a6b" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>Jelly Drop</b><span>Merge matching jellies. Do not touch the line.</span></a>
+</div>
+<footer>© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.</footer>
+</main></body></html>

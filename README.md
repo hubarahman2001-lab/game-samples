@@ -1,0 +1,21 @@
+**Play it live: https://hubarahman2001-lab.github.io/game-samples/** (works once GitHub Pages is switched on for this repo)
+
+# Game Samples
+
+Four small games in plain HTML, CSS and JavaScript. No build step, no accounts, no ads. Open `index.html` or serve the folder.
+
+| Game | What you do |
+|---|---|
+| Paper Tower | Tap to drop sliding slabs and stack them. Perfect drops keep the tower wide. |
+| Orbit Catch | Orbit a planet, tap to fly off straight, land inside the next planet's ring. |
+| Lantern Memory | Watch the lanterns light up in order, then repeat the pattern. |
+| Jelly Drop | Drop jellies; two of the same colour merge into a bigger one. Stay under the line. |
+
+Best scores are saved in the browser on your own device only. Nothing is sent anywhere.
+
+## Design resources used (11 Dec 2026)
+- Fonts, all SIL Open Font License (licence files in `fonts/`): Fraunces, Instrument Serif, Nunito.
+- No other libraries or assets. All drawing, physics and sound (small WebAudio blips) are written in this repo.
+
+## Copyright
+© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
