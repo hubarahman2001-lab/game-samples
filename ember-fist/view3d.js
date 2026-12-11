@@ -12,8 +12,8 @@ const CLIP={idle:'Idle',walk:'Running_B',punch:'1H_Melee_Attack_Slice_Horizontal
 const ONCE=new Set(['punch','kick','special','hit','ko','win']);
 const TOTAL={punch:.29,kick:.43,special:.63};
 const STG=[
- {sky:['#6fa8ff','#ffb8d0','#ffe3b0'],fog:0xffd8c0,stone:0xa890a8,floor:0x9c7a78,glow:0xffb35a,gate:0xd9433a,lamp:0xffc27a,rock:0x8a7a8e,grass:0x7fd36a,leaf:0xff9ec0,cloud:0xfff1f2,petal:0xffb7d0,amb:0xffeef6,ground:0xb88ab0,key:0xffe9c8},
- {sky:['#3bb8c8','#a6ecd6','#f3ffe2'],fog:0xcdf3e4,stone:0xc4d8cc,floor:0x6f9a86,glow:0x7dffd0,gate:0x2f9a7e,lamp:0x9dffe0,rock:0x6e8a86,grass:0x5fdc8a,leaf:0x3fc07a,cloud:0xf2fffa,petal:0xc8ffe8,amb:0xeafff8,ground:0x6aa89a,key:0xe6fff0},
+ {sky:['#3a70e6','#ff8fba','#ffd9a8'],fog:0xffc8d0,stone:0xa890a8,floor:0x9c7a78,glow:0xffb35a,gate:0xd9433a,lamp:0xffc27a,rock:0x8a7a8e,grass:0x7fd36a,leaf:0xff9ec0,cloud:0xfff1f2,petal:0xffb7d0,amb:0xffeef6,ground:0xb88ab0,key:0xffe9c8},
+ {sky:['#1f9fc4','#7fe0c8','#e6ffd8'],fog:0xcdf3e4,stone:0xc4d8cc,floor:0x6f9a86,glow:0x7dffd0,gate:0x2f9a7e,lamp:0x9dffe0,rock:0x6e8a86,grass:0x5fdc8a,leaf:0x3fc07a,cloud:0xf2fffa,petal:0xc8ffe8,amb:0xeafff8,ground:0x6aa89a,key:0xe6fff0},
  {ruins:1,sky:['#2a3a5c','#7a8fb0','#ffd9a0'],fog:0xb8c4d8,stone:0xcab0b8,floor:0x8a6470,glow:0xff6a3a,gate:0xb02a2a,lamp:0xff8a4a,rock:0x6e5a66,grass:0xd8a04a,leaf:0xff7a3a,cloud:0xffd8c0,petal:0xffa050,amb:0xffd8e0,ground:0x9a5a6a,key:0xffc890}];
 export async function create(canvas){
  const G=mkStage(canvas,{bloom:.32,thr:.82,rad:.6,exposure:.95}),{scene,cam}=G;
@@ -135,7 +135,7 @@ let vrmSrc=null;const RY=new THREE.Quaternion().setFromAxisAngle(new THREE.Vecto
 const mkVrmClips=async(vrm,v0)=>{const gl=await get('../assets/chars/Rogue.glb'),kk=SU.clone(gl.scene),mx=new THREE.AnimationMixer(kk),hm=vrm.humanoid,names=Object.keys(BM);
  const kb={};kk.traverse(o=>{const k=names.find(x=>x===o.name||x.replace('.','')===o.name);if(k)kb[k]=o});kk.updateMatrixWorld(true);const W0={},wq=new THREE.Quaternion();for(const n of names){kb[n].getWorldQuaternion(wq);W0[n]=wq.clone()}
  const hp0=new THREE.Vector3();kb.hips.getWorldPosition(hp0);vrm.scene.updateMatrixWorld(true);const vh=new THREE.Vector3();hm.getNormalizedBoneNode('hips').getWorldPosition(vh);const ratio=vh.y/hp0.y;
- const out=[];for(const c of gl.animations){if(!['Idle','Running_B','1H_Melee_Attack_Slice_Horizontal','2H_Melee_Attack_Spin','2H_Melee_Attack_Slice','Blocking','Hit_A','Death_A','Cheer','Running_A'].includes(c.name))continue;
+ const g2=await get('../assets/chars/Skeleton_Warrior.glb'),out=[];for(const c of [...gl.animations,...g2.animations.filter(x=>x.name==='Idle_Combat')]){if(!['Idle_Combat','Idle','Running_B','1H_Melee_Attack_Slice_Horizontal','2H_Melee_Attack_Spin','2H_Melee_Attack_Slice','Blocking','Hit_A','Death_A','Cheer','Running_A'].includes(c.name))continue;
   const act=mx.clipAction(c);act.play();const fr=Math.max(2,Math.ceil(c.duration*30)),times=[],qs={},ps=[];for(const n of names)qs[n]=[];
   for(let f=0;f<=fr;f++){const t=f/fr*c.duration;times.push(t);mx.setTime(t);kk.updateMatrixWorld(true);const D={};
    for(const n of names){kb[n].getWorldQuaternion(wq);D[BM[n]]=wq.clone().multiply(W0[n].clone().invert());if(v0)D[BM[n]]=RY.clone().multiply(D[BM[n]]).multiply(RYi)}
@@ -165,7 +165,7 @@ const mkRig=async(name,P)=>{if(P&&P.vrm)return mkVrm(P);const gl=await get('../a
   const mixer=new THREE.AnimationMixer(root),act={};for(const c of gl.animations)act[c.name]=mixer.clipAction(c);
   return{grp,root,mixer,act,cur:null,key:'',name,gl}};
  V.setFighters=async(a,b,pa,pb)=>{for(const r of V.rigs){scene.remove(r.grp)}V.rigs=[await mkRig(a,pa),await mkRig(b,pb)]};
- function play(r,st,at){const key=st+(at?at.type:'');if(r.key===key)return;r.key=key;const nm=CLIP[st]||'Idle',nx=r.act[nm]||r.act.Idle;if(!nx)return;nx.reset();nx.enabled=true;
+ function play(r,st,at){const key=st+(at?at.type:'');if(r.key===key)return;r.key=key;const nm=(r.vrm&&st==='idle'&&r.act.Idle_Combat)?'Idle_Combat':CLIP[st]||'Idle',nx=r.act[nm]||r.act.Idle;if(!nx)return;nx.reset();nx.enabled=true;
   if(ONCE.has(st)){nx.setLoop(THREE.LoopOnce,1);nx.clampWhenFinished=true;const T=TOTAL[st];nx.timeScale=T?nx.getClip().duration/T:1}else{nx.setLoop(THREE.LoopRepeat,Infinity);nx.timeScale=1}
   nx.play();if(r.cur&&r.cur!==nx)r.cur.crossFadeTo(nx,.08,false);r.cur=nx}
  const ballG=new THREE.SphereGeometry(.16,16,12),ballM=new THREE.MeshBasicMaterial({color:0xfff0b0});
