@@ -3,7 +3,7 @@
 import {stage as mkStage,THREE} from '../shared/gl.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
-import {VRMLoaderPlugin} from 'three-vrm';
+import {VRMLoaderPlugin,VRMUtils} from 'three-vrm';
 const GR=(()=>{const t=new THREE.DataTexture(new Uint8Array([95,95,95,255,170,170,170,255,235,235,235,255,255,255,255,255]),4,1,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t})();
 const OUT=new THREE.MeshBasicMaterial({color:0x0b0610,side:THREE.BackSide});OUT.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <skinning_vertex>','#include <skinning_vertex>\ntransformed+=normalize(objectNormal)*0.03;')};
 export const UNIT=72,CH=1.4;
@@ -87,23 +87,25 @@ function addHead(root,name,P){const hd=root.getObjectByName('head'),hm=root.getO
 // ---- anime VRM body (free sample, VRM licence) driven by the KayKit fight clips (retargeted at load)
 const BM={hips:'hips',spine:'spine',chest:'chest',head:'head','upperarm.l':'leftUpperArm','lowerarm.l':'leftLowerArm','hand.l':'leftHand','upperarm.r':'rightUpperArm','lowerarm.r':'rightLowerArm','hand.r':'rightHand','upperleg.l':'leftUpperLeg','lowerleg.l':'leftLowerLeg','foot.l':'leftFoot','toes.l':'leftToes','upperleg.r':'rightUpperLeg','lowerleg.r':'rightLowerLeg','foot.r':'rightFoot','toes.r':'rightToes'};
 const PAR={spine:'hips',chest:'spine',head:'chest',leftUpperArm:'chest',leftLowerArm:'leftUpperArm',leftHand:'leftLowerArm',rightUpperArm:'chest',rightLowerArm:'rightUpperArm',rightHand:'rightLowerArm',leftUpperLeg:'hips',leftLowerLeg:'leftUpperLeg',leftFoot:'leftLowerLeg',leftToes:'leftFoot',rightUpperLeg:'hips',rightLowerLeg:'rightUpperLeg',rightFoot:'rightLowerLeg',rightToes:'rightFoot'};
-let vrmSrc=null;const mkVrmClips=async(vrm)=>{const gl=await get('../assets/chars/Rogue.glb'),kk=SU.clone(gl.scene),mx=new THREE.AnimationMixer(kk),hm=vrm.humanoid,names=Object.keys(BM);
+let vrmSrc=null;const RY=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI),RYi=RY.clone().invert();
+const mkVrmClips=async(vrm,v0)=>{const gl=await get('../assets/chars/Rogue.glb'),kk=SU.clone(gl.scene),mx=new THREE.AnimationMixer(kk),hm=vrm.humanoid,names=Object.keys(BM);
  const kb={};kk.traverse(o=>{const k=names.find(x=>x===o.name||x.replace('.','')===o.name);if(k)kb[k]=o});kk.updateMatrixWorld(true);const W0={},wq=new THREE.Quaternion();for(const n of names){kb[n].getWorldQuaternion(wq);W0[n]=wq.clone()}
  const hp0=new THREE.Vector3();kb.hips.getWorldPosition(hp0);vrm.scene.updateMatrixWorld(true);const vh=new THREE.Vector3();hm.getNormalizedBoneNode('hips').getWorldPosition(vh);const ratio=vh.y/hp0.y;
  const out=[];for(const c of gl.animations){if(!['Idle','Running_B','1H_Melee_Attack_Slice_Horizontal','2H_Melee_Attack_Spin','2H_Melee_Attack_Slice','Blocking','Hit_A','Death_A','Cheer','Running_A'].includes(c.name))continue;
   const act=mx.clipAction(c);act.play();const fr=Math.max(2,Math.ceil(c.duration*30)),times=[],qs={},ps=[];for(const n of names)qs[n]=[];
   for(let f=0;f<=fr;f++){const t=f/fr*c.duration;times.push(t);mx.setTime(t);kk.updateMatrixWorld(true);const D={};
-   for(const n of names){kb[n].getWorldQuaternion(wq);D[BM[n]]=wq.clone().multiply(W0[n].clone().invert())}
+   for(const n of names){kb[n].getWorldQuaternion(wq);D[BM[n]]=wq.clone().multiply(W0[n].clone().invert());if(v0)D[BM[n]]=RY.clone().multiply(D[BM[n]]).multiply(RYi)}
    for(const n of names){const vn=BM[n],par=PAR[vn],loc=par?D[par].clone().invert().multiply(D[vn]):D[vn].clone();qs[n].push(loc.x,loc.y,loc.z,loc.w)}
-   const hp=new THREE.Vector3();kb.hips.getWorldPosition(hp);ps.push((hp.x-hp0.x)*ratio,(hp.y-hp0.y)*ratio,(hp.z-hp0.z)*ratio)}
+   const hp=new THREE.Vector3();kb.hips.getWorldPosition(hp);ps.push((hp.x-hp0.x)*ratio*(v0?-1:1),(hp.y-hp0.y)*ratio,(hp.z-hp0.z)*ratio*(v0?-1:1))}
   mx.stopAllAction();mx.uncacheClip(c);const tr=[];for(const n of names)tr.push(new THREE.QuaternionKeyframeTrack(hm.getNormalizedBoneNode(BM[n]).name+'.quaternion',times,qs[n]));
   const hn=hm.getNormalizedBoneNode('hips'),hb=hn.position,pp=[];for(let i=0;i<times.length;i++)pp.push(hb.x+ps[i*3],hb.y+ps[i*3+1],hb.z+ps[i*3+2]);tr.push(new THREE.VectorKeyframeTrack(hn.name+'.position',times,pp));
   out.push(new THREE.AnimationClip(c.name,c.duration,tr))}return out};
-const mkVrm=async(P)=>{const l=new GLTFLoader();l.register(p=>new VRMLoaderPlugin(p));const g=await l.loadAsync('../assets/chars/Anime_A.vrm'),vrm=g.userData.vrm;
+const mkVrm=async(P)=>{const l=new GLTFLoader();l.register(p=>new VRMLoaderPlugin(p));const g=await l.loadAsync('../assets/chars/'+P.vrm+'.vrm'),vrm=g.userData.vrm,v0=vrm.meta&&vrm.meta.metaVersion==='0';
  vrm.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});
- vrm.scene.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(/Outline/.test(m.name)||!m.color)return;const mk=m.clone?m:m;if(/HAIR/.test(m.name)&&P.hair!=null)m.color.set(P.hair).multiplyScalar(1.5);else if(/Tops|Bottoms/.test(m.name)&&P.outfit!=null)m.color.set(P.outfit).multiplyScalar(1.25)})});
- const k=CH/1.55,grp=new THREE.Group();vrm.scene.scale.setScalar(k);grp.add(vrm.scene);scene.add(grp);
- const clips=await mkVrmClips(vrm),mixer=new THREE.AnimationMixer(vrm.humanoid.normalizedHumanBonesRoot),act={};for(const c of clips)act[c.name]=mixer.clipAction(c);
+ const hb=new THREE.Box3().setFromObject(vrm.scene),k=CH/(hb.max.y-hb.min.y),grp=new THREE.Group();
+ const clips=await mkVrmClips(vrm,v0);if(v0)VRMUtils.rotateVRM0(vrm);
+ vrm.scene.scale.setScalar(k);grp.add(vrm.scene);scene.add(grp);
+ const mixer=new THREE.AnimationMixer(vrm.humanoid.normalizedHumanBonesRoot),act={};for(const c of clips)act[c.name]=mixer.clipAction(c);
  return{grp,root:vrm.scene,mixer,act,cur:null,key:'',name:'vrm',vrm}};
 const mkRig=async(name,P)=>{if(P&&P.vrm)return mkVrm(P);const gl=await get('../assets/chars/'+name+'.glb'),root=SU.clone(gl.scene),hide=HIDE[name]||[];
   root.traverse(o=>{if(hide.includes(o.name))o.visible=false;if(o.isMesh||o.isSkinnedMesh){o.castShadow=true;o.frustumCulled=false;const m=o.material;if(m&&m.isMeshStandardMaterial){const t=new THREE.MeshToonMaterial({color:(P&&P.outfit?new THREE.Color(1,1,1).lerp(new THREE.Color(P.outfit),.6):m.color.clone()).multiplyScalar(.52),map:m.map,gradientMap:GR});t.name=m.name;o.material=t}}});

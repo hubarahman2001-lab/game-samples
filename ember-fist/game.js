@@ -4,7 +4,7 @@ import {create,UNIT} from './view3d.js';
 import {Juice,ease,bloom} from '../shared/juice.js';
 const c=$('#c'),x=c.getContext('2d');fit(c);$('#go').textContent='Loading…';
 const view=await create($('#gl'));await view.load(['Knight','Barbarian','Mage','Skeleton_Warrior']);
-const MODEL=['Barbarian','Mage','Rogue'],HP=[{hair:0xeae6f4,skin:0xe3b08c,eye:'#7a5cff',yaw:.85,outfit:0x6a3fd8,vrm:1},{hair:0x28b894,skin:0xf4cfa8,eye:'#2fd0a0',long:1,yaw:.85,outfit:0x16a58a,vrm:1},{hair:0xff7a2a,skin:0xc98a62,eye:'#ffcf3c',yaw:.85,outfit:0xd02a1e,vrm:1}],HREN={hair:0x2a1830,skin:0xf0c29a,eye:'#ff6a3c',yaw:-.85,outfit:0xf4e8d8,vrm:1};$('#go').textContent='Fight';const J=new Juice();let lastB='',cp=1,lowT=0;
+const MODEL=['Barbarian','Mage','Rogue'],HP=[{hair:0xeae6f4,skin:0xe3b08c,eye:'#7a5cff',yaw:.85,outfit:0x6a3fd8,vrm:'Anime_Koga'},{hair:0x28b894,skin:0xf4cfa8,eye:'#2fd0a0',long:1,yaw:.85,outfit:0x16a58a,vrm:'Anime_Miyu'},{hair:0xff7a2a,skin:0xc98a62,eye:'#ffcf3c',yaw:.85,outfit:0xd02a1e,vrm:'Anime_Raijin'}],HREN={hair:0x2a1830,skin:0xf0c29a,eye:'#ff6a3c',yaw:-.85,outfit:0xf4e8d8,vrm:'Anime_Ren'};$('#go').textContent='Fight';const J=new Juice();let lastB='',cp=1,lowT=0;
 const WH=l=>({...l,gi:'#fff',gi2:'#fff',belt:'#fff',pants:'#fff',pants2:'#fff',skin:'#fff',hair:'#fff',scarf:'#fff'}),TI=l=>({...l,gi:l.scarf,gi2:l.scarf,belt:l.scarf,pants:l.scarf,pants2:l.scarf,skin:l.scarf,hair:l.scarf});
 const SX=v=>view.proj(v,60,L)[0],SY=v=>view.proj(L/2,v,L)[1];
 const touch=matchMedia('(pointer:coarse)').matches||innerWidth<700||/touch=1/.test(location.search);if(touch)document.body.classList.add('touch');

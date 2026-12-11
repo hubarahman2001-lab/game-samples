@@ -1,2 +1,1 @@
-Anime_A.vrm: VRM1_Constraint_Twist_Sample from github.com/pixiv/three-vrm (examples/models). VRM licence 1.0 (https://vrm.dev/licenses/1.0/): avatarPermission everyone, commercial use allowed, redistribution and modification allowed. Hair and outfit colours are changed in code.
-three-vrm (MIT) is in vendor/three-vrm/.
+Anime_Ren, Anime_Koga, Anime_Miyu, Anime_Raijin (.vrm) are the VRoid Studio sample models Vita, Sakurada_Fumiriya, Sendagaya_Shino and Darkness_Shibu from github.com/madjin/vrm-samples. Their VRM licence is CC0 (public domain). Textures were shrunk to 1024 px for the web. three-vrm (MIT) is in vendor/three-vrm/.
